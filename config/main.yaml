@@ -30,10 +30,10 @@ options:
   asm_inc_header: |
     .set noat      /* allow manual use of $at */
     .set noreorder /* don't insert nops after branches */
-    .set ACC $ACC  /* compat with old VU0 reg syntax */
-    .set Q $Q
-    .set R $R
-    .set I $I
+    .set ACC, $ACC  /* compat with old VU0 reg syntax */
+    .set Q, $Q
+    .set R, $R
+    .set I, $I
 
   section_order: [".text", ".vutext", ".data", ".vudata", ".rodata", ".init", ".ctor", ".vtables", ".sdata", ".sbss", ".bss", ".common", ".vubss"]
 segments:
@@ -87,7 +87,7 @@ segments:
     - [0x6b040, asm, lib/AcrSDK/ps2/flps2clay]
     - [0x6db40, asm, lib/AcrSDK/ps2/flps2dma]
     - [0x6f270, asm, lib/AcrSDK/ps2/flps2etc]
-    - [0x703b0, asm, lib/AcrSDK/ps2/flps2fcurve]
+    - [0x703b0, c, lib/AcrSDK/ps2/flps2fcurve]
     - [0x713c0, asm, lib/AcrSDK/ps2/flps2math]
     - [0x73a40, asm, lib/AcrSDK/ps2/flps2mesh]
     - [0x752a0, c, lib/AcrSDK/ps2/flps2ps]

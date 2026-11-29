@@ -64,13 +64,13 @@ f32 plGetFcurveStartTime0x192ec0(MOTION_HOLDER* motion) {
         ret = 0.0f;
         break;
     case FCV_LINEAR_SHORT:
-        ret = ((FCV_DATA_LINEAR_SHORT*)data)->time;
+        ret = (s16)((FCV_DATA_LINEAR_SHORT*)data)->time;
         break;
     case FCV_HERMITE_SHORT:
-        ret = ((FCV_DATA_HERMITE_SHORT*)data)->time;
+        ret = (s16)((FCV_DATA_HERMITE_SHORT*)data)->time;
         break;
     case FCV_COMPLEX_SHORT:
-        ret = ((FCV_DATA_COMPLEX_SHORT*)data)->time;
+        ret = (s16)((FCV_DATA_COMPLEX_SHORT*)data)->time;
         break;
     }
     return ret;
@@ -104,13 +104,13 @@ f32 plGetFcurveEndTime0x192fb0(MOTION_HOLDER* motion) {
         ret = 0.0f;
         break;
     case FCV_LINEAR_SHORT:
-        ret = ((FCV_DATA_LINEAR_SHORT*)data+motion->point_count-1)->time;
+        ret = (s16)((FCV_DATA_LINEAR_SHORT*)data+motion->point_count-1)->time;
         break;
     case FCV_HERMITE_SHORT:
-        ret = ((FCV_DATA_HERMITE_SHORT*)data+motion->point_count-1)->time;
+        ret = (s16)((FCV_DATA_HERMITE_SHORT*)data+motion->point_count-1)->time;
         break;
     case FCV_COMPLEX_SHORT:
-        ret = ((FCV_DATA_COMPLEX_SHORT*)data+motion->point_count-1)->time;
+        ret = (s16)((FCV_DATA_COMPLEX_SHORT*)data+motion->point_count-1)->time;
         break;
     }
     return ret;

@@ -1,9 +1,9 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.3871907812569015,
-    "total_code": "4256372",
+    "fuzzy_match_percent": 1.3871607982588363,
+    "total_code": "4256464",
     "matched_code": "59044",
-    "matched_code_percent": 1.3871907812569015,
+    "matched_code_percent": 1.3871607982588363,
     "total_data": "1978778",
     "matched_data": "0",
     "matched_data_percent": 0.0,
@@ -10264,10 +10264,10 @@
       }
     },
     {
-      "name": "flps2fcurve.s",
+      "name": "flps2fcurve.c",
       "measures": {
         "fuzzy_match_percent": 0.0,
-        "total_code": "4020",
+        "total_code": "4112",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "0",
@@ -10281,7 +10281,7 @@
       "sections": [
         {
           "name": ".text",
-          "size": "4020",
+          "size": "4112",
           "fuzzy_match_percent": 0.0,
           "metadata": {}
         }
@@ -10289,70 +10289,70 @@
       "functions": [
         {
           "name": "flFCVSetBaseAddress0x170230",
-          "size": "8",
+          "size": "16",
           "fuzzy_match_percent": 0,
           "address": 0,
           "metadata": {}
         },
         {
           "name": "flFCVGetValue20x170240",
-          "size": "180",
+          "size": "192",
           "fuzzy_match_percent": 0,
           "address": 16,
           "metadata": {}
         },
         {
           "name": "flFCVGetValueLinear0x170300",
-          "size": "132",
+          "size": "144",
           "fuzzy_match_percent": 0,
           "address": 208,
           "metadata": {}
         },
         {
           "name": "flFCVGetValueHermite0x170390",
-          "size": "140",
+          "size": "144",
           "fuzzy_match_percent": 0,
           "address": 352,
           "metadata": {}
         },
         {
           "name": "flFCVGetValueComplex0x170420",
-          "size": "220",
+          "size": "224",
           "fuzzy_match_percent": 0,
           "address": 496,
           "metadata": {}
         },
         {
           "name": "flFCVGetValueLinearShort0x170500",
-          "size": "172",
+          "size": "176",
           "fuzzy_match_percent": 0,
           "address": 720,
           "metadata": {}
         },
         {
           "name": "flFCVGetValueHermiteShort0x1705b0",
-          "size": "196",
+          "size": "208",
           "fuzzy_match_percent": 0,
           "address": 896,
           "metadata": {}
         },
         {
           "name": "flFCVGetValueComplexShort0x170680",
-          "size": "340",
+          "size": "352",
           "fuzzy_match_percent": 0,
           "address": 1104,
           "metadata": {}
         },
         {
           "name": "flFCVSeekFcurveKeyLinear0x1707e0",
-          "size": "344",
+          "size": "352",
           "fuzzy_match_percent": 0,
           "address": 1456,
           "metadata": {}
         },
         {
           "name": "flFCVSeekFcurveKeyHermite0x170940",
-          "size": "344",
+          "size": "352",
           "fuzzy_match_percent": 0,
           "address": 1808,
           "metadata": {}
@@ -10387,7 +10387,7 @@
         },
         {
           "name": "flFCVFcurveInterpolateLinear0x1710e0",
-          "size": "120",
+          "size": "128",
           "fuzzy_match_percent": 0,
           "address": 3760,
           "metadata": {}
@@ -10402,7 +10402,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/flps2fcurve.s",
+        "source_path": "src/main/flps2fcurve.c",
         "progress_categories": [
           "main"
         ]
@@ -118957,10 +118957,10 @@
       "id": "main",
       "name": "main",
       "measures": {
-        "fuzzy_match_percent": 3.6269773796126574,
-        "total_code": "1627912",
+        "fuzzy_match_percent": 3.6267724157925905,
+        "total_code": "1628004",
         "matched_code": "59044",
-        "matched_code_percent": 3.6269773796126574,
+        "matched_code_percent": 3.6267724157925905,
         "total_data": "1014042",
         "matched_data": "0",
         "matched_data_percent": 0.0,
