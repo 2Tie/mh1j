@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.197914855666625,
-    "total_code": "4256396",
-    "matched_code": "50988",
-    "matched_code_percent": 1.197914855666625,
-    "total_data": "1979050",
+    "fuzzy_match_percent": 1.3871907812569015,
+    "total_code": "4256372",
+    "matched_code": "59044",
+    "matched_code_percent": 1.3871907812569015,
+    "total_data": "1978778",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 16080,
-    "matched_functions": 271,
-    "matched_functions_percent": 1.6853233830845773,
-    "total_units": 173
+    "matched_functions": 295,
+    "matched_functions_percent": 1.8345771144278606,
+    "total_units": 172
   },
   "units": [
     {
@@ -13669,23 +13669,23 @@
     {
       "name": "plfcv.c",
       "measures": {
-        "fuzzy_match_percent": 1.1235955056179776,
-        "total_code": "712",
-        "matched_code": "8",
-        "matched_code_percent": 1.1235955056179776,
+        "fuzzy_match_percent": 100.0,
+        "total_code": "688",
+        "matched_code": "688",
+        "matched_code_percent": 100.0,
         "total_data": "4",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 5,
-        "matched_functions": 1,
-        "matched_functions_percent": 20.0,
+        "matched_functions": 5,
+        "matched_functions_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "712",
-          "fuzzy_match_percent": 1.1235955056179776,
+          "size": "688",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
@@ -13705,28 +13705,28 @@
         {
           "name": "plFCVFcurveInterpolateHermite0x192e40",
           "size": "128",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 16,
           "metadata": {}
         },
         {
           "name": "plGetFcurveStartTime0x192ec0",
-          "size": "224",
-          "fuzzy_match_percent": 0,
+          "size": "216",
+          "fuzzy_match_percent": 100,
           "address": 144,
           "metadata": {}
         },
         {
           "name": "plGetFcurveTime0x192fa0",
-          "size": "16",
-          "fuzzy_match_percent": 0,
+          "size": "8",
+          "fuzzy_match_percent": 100,
           "address": 368,
           "metadata": {}
         },
         {
           "name": "plGetFcurveEndTime0x192fb0",
-          "size": "336",
-          "fuzzy_match_percent": 0,
+          "size": "328",
+          "fuzzy_match_percent": 100,
           "address": 384,
           "metadata": {}
         }
@@ -43305,35 +43305,35 @@
       }
     },
     {
-      "name": "modesel.s",
+      "name": "modesel.c",
       "measures": {
-        "fuzzy_match_percent": 0.0,
-        "total_code": "5016",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
-        "total_data": "1008",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "7376",
+        "matched_code": "7376",
+        "matched_code_percent": 100.0,
+        "total_data": "792",
         "matched_data": "0",
         "matched_data_percent": 0.0,
-        "total_functions": 13,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
+        "total_functions": 20,
+        "matched_functions": 20,
+        "matched_functions_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5016",
-          "fuzzy_match_percent": 0.0,
+          "size": "7376",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
-          "size": "384",
+          "size": "346",
           "fuzzy_match_percent": 0
         },
         {
           "name": ".rodata",
-          "size": "616",
+          "size": "438",
           "fuzzy_match_percent": 0
         },
         {
@@ -43346,192 +43346,147 @@
         {
           "name": "Select_task0x23a0f0",
           "size": "320",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 0,
           "metadata": {}
         },
         {
           "name": "csub000x23a230",
           "size": "280",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 320,
           "metadata": {}
         },
         {
           "name": "ck_start_sw0x23a350",
           "size": "32",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 608,
           "metadata": {}
         },
         {
           "name": "init_mode_sel0x23a370",
           "size": "112",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 640,
           "metadata": {}
         },
         {
           "name": "sel_sel_sub0x23a3e0",
           "size": "204",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 752,
           "metadata": {}
         },
         {
           "name": "mode_sel0x23a4b0",
           "size": "824",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 960,
           "metadata": {}
         },
         {
           "name": "mode_sel_end0x23a7f0",
           "size": "456",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1792,
           "metadata": {}
         },
         {
           "name": "mode_sel_exit0x23a9c0",
           "size": "160",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2256,
           "metadata": {}
         },
         {
           "name": "key_rept_du0x23aa60",
           "size": "240",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2416,
           "metadata": {}
         },
         {
           "name": "disp_mode_menu0x23ab50",
           "size": "992",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2656,
           "metadata": {}
         },
         {
           "name": "Sel_back_disp0x23af30",
           "size": "144",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3648,
           "metadata": {}
         },
         {
           "name": "Sel_menu_disp0x23afc0",
           "size": "792",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3792,
           "metadata": {}
         },
         {
           "name": "Sel_csr_disp0x23b2e0",
           "size": "460",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 4592,
-          "metadata": {}
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/main/modesel.s",
-        "progress_categories": [
-          "main"
-        ]
-      }
-    },
-    {
-      "name": "omake.s",
-      "measures": {
-        "fuzzy_match_percent": 0.0,
-        "total_code": "2864",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
-        "total_data": "56",
-        "matched_data": "0",
-        "matched_data_percent": 0.0,
-        "total_functions": 8,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "2864",
-          "fuzzy_match_percent": 0.0,
           "metadata": {}
         },
         {
-          "name": ".data",
-          "size": "56",
-          "fuzzy_match_percent": 0
-        }
-      ],
-      "functions": [
-        {
           "name": "omake_check0x23b4b0",
           "size": "68",
-          "fuzzy_match_percent": 0,
-          "address": 0,
+          "fuzzy_match_percent": 100,
+          "address": 5056,
           "metadata": {}
         },
         {
           "name": "disp_omake_menu0x23b500",
           "size": "656",
-          "fuzzy_match_percent": 0,
-          "address": 80,
+          "fuzzy_match_percent": 100,
+          "address": 5136,
           "metadata": {}
         },
         {
           "name": "omake_init0x23b790",
           "size": "128",
-          "fuzzy_match_percent": 0,
-          "address": 736,
+          "fuzzy_match_percent": 100,
+          "address": 5792,
           "metadata": {}
         },
         {
           "name": "omake_main0x23b810",
           "size": "612",
-          "fuzzy_match_percent": 0,
-          "address": 864,
+          "fuzzy_match_percent": 100,
+          "address": 5920,
           "metadata": {}
         },
         {
           "name": "omake_play0x23ba80",
           "size": "520",
-          "fuzzy_match_percent": 0,
-          "address": 1488,
+          "fuzzy_match_percent": 100,
+          "address": 6544,
           "metadata": {}
         },
         {
           "name": "omake_exit0x23bc90",
           "size": "104",
-          "fuzzy_match_percent": 0,
-          "address": 2016,
+          "fuzzy_match_percent": 100,
+          "address": 7072,
           "metadata": {}
         },
         {
           "name": "Omake_task0x23bd00",
           "size": "272",
-          "fuzzy_match_percent": 0,
-          "address": 2128,
-          "metadata": {}
-        },
-        {
-          "name": "sceUsbKbInit0x23be10",
-          "size": "504",
-          "fuzzy_match_percent": 0,
-          "address": 2400,
+          "fuzzy_match_percent": 100,
+          "address": 7184,
           "metadata": {}
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/omake.s",
+        "source_path": "src/main/modesel.c",
         "progress_categories": [
           "main"
         ]
@@ -43541,13 +43496,13 @@
       "name": "sceUsbKb.s",
       "measures": {
         "fuzzy_match_percent": 0.0,
-        "total_code": "6112",
+        "total_code": "6616",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "3744",
         "matched_data": "0",
         "matched_data_percent": 0.0,
-        "total_functions": 35,
+        "total_functions": 36,
         "matched_functions": 0,
         "matched_functions_percent": 0.0,
         "total_units": 1
@@ -43555,7 +43510,7 @@
       "sections": [
         {
           "name": ".text",
-          "size": "6112",
+          "size": "6616",
           "fuzzy_match_percent": 0.0,
           "metadata": {}
         },
@@ -43572,248 +43527,255 @@
       ],
       "functions": [
         {
+          "name": "sceUsbKbInit0x23be10",
+          "size": "504",
+          "fuzzy_match_percent": 0,
+          "address": 0,
+          "metadata": {}
+        },
+        {
           "name": "sceUsbKbEnd0x23c008",
           "size": "200",
           "fuzzy_match_percent": 0,
-          "address": 0,
+          "address": 504,
           "metadata": {}
         },
         {
           "name": "sceUsbKbGetInfo0x23c0d0",
           "size": "168",
           "fuzzy_match_percent": 0,
-          "address": 200,
+          "address": 704,
           "metadata": {}
         },
         {
           "name": "sceUsbKbRead0x23c178",
           "size": "220",
           "fuzzy_match_percent": 0,
-          "address": 368,
+          "address": 872,
           "metadata": {}
         },
         {
           "name": "sceUsbKbGetLocation0x23c258",
           "size": "220",
           "fuzzy_match_percent": 0,
-          "address": 592,
+          "address": 1096,
           "metadata": {}
         },
         {
           "name": "sceUsbKbSetLEDStatus0x23c338",
           "size": "216",
           "fuzzy_match_percent": 0,
-          "address": 816,
+          "address": 1320,
           "metadata": {}
         },
         {
           "name": "sceUsbKbSetLEDMode0x23c410",
           "size": "252",
           "fuzzy_match_percent": 0,
-          "address": 1032,
+          "address": 1536,
           "metadata": {}
         },
         {
           "name": "sceUsbKbSetRepeat0x23c510",
           "size": "68",
           "fuzzy_match_percent": 0,
-          "address": 1288,
+          "address": 1792,
           "metadata": {}
         },
         {
           "name": "sceUsbKbSetCodeType0x23c558",
           "size": "76",
           "fuzzy_match_percent": 0,
-          "address": 1360,
+          "address": 1864,
           "metadata": {}
         },
         {
           "name": "sceUsbKbSetArrangement0x23c5a8",
           "size": "76",
           "fuzzy_match_percent": 0,
-          "address": 1440,
+          "address": 1944,
           "metadata": {}
         },
         {
           "name": "sceUsbKbSync0x23c5f8",
           "size": "160",
           "fuzzy_match_percent": 0,
-          "address": 1520,
+          "address": 2024,
           "metadata": {}
         },
         {
           "name": "rpccall_end0x23c698",
           "size": "12",
           "fuzzy_match_percent": 0,
-          "address": 1680,
+          "address": 2184,
           "metadata": {}
         },
         {
           "name": "SetResult0x23c6a8",
           "size": "100",
           "fuzzy_match_percent": 0,
-          "address": 1696,
+          "address": 2200,
           "metadata": {}
         },
         {
           "name": "SetResult_GetInfo0x23c710",
           "size": "88",
           "fuzzy_match_percent": 0,
-          "address": 1800,
+          "address": 2304,
           "metadata": {}
         },
         {
           "name": "SetResult_Read0x23c768",
           "size": "1396",
           "fuzzy_match_percent": 0,
-          "address": 1888,
+          "address": 2392,
           "metadata": {}
         },
         {
           "name": "SetResult_GetLocation0x23cce0",
           "size": "76",
           "fuzzy_match_percent": 0,
-          "address": 3288,
+          "address": 3792,
           "metadata": {}
         },
         {
           "name": "SetResult_SetLEDStatus0x23cd30",
           "size": "32",
           "fuzzy_match_percent": 0,
-          "address": 3368,
+          "address": 3872,
           "metadata": {}
         },
         {
           "name": "SetResult_SetLEDMode0x23cd50",
           "size": "32",
           "fuzzy_match_percent": 0,
-          "address": 3400,
+          "address": 3904,
           "metadata": {}
         },
         {
           "name": "vblank_e_handler0x23cd70",
           "size": "132",
           "fuzzy_match_percent": 0,
-          "address": 3432,
+          "address": 3936,
           "metadata": {}
         },
         {
           "name": "clear_repbuf0x23cdf8",
           "size": "48",
           "fuzzy_match_percent": 0,
-          "address": 3568,
+          "address": 4072,
           "metadata": {}
         },
         {
           "name": "push_repbuf0x23ce28",
           "size": "108",
           "fuzzy_match_percent": 0,
-          "address": 3616,
+          "address": 4120,
           "metadata": {}
         },
         {
           "name": "pop_repbuf0x23ce98",
           "size": "104",
           "fuzzy_match_percent": 0,
-          "address": 3728,
+          "address": 4232,
           "metadata": {}
         },
         {
           "name": "cnv_keycode0x23cf00",
           "size": "332",
           "fuzzy_match_percent": 0,
-          "address": 3832,
+          "address": 4336,
           "metadata": {}
         },
         {
           "name": "sceUsbKbCnvRawCode0x23d050",
           "size": "344",
           "fuzzy_match_percent": 0,
-          "address": 4168,
+          "address": 4672,
           "metadata": {}
         },
         {
           "name": "cnv_keypad0x23d1a8",
           "size": "112",
           "fuzzy_match_percent": 0,
-          "address": 4512,
+          "address": 5016,
           "metadata": {}
         },
         {
           "name": "sceUsbKbSetReadMode0x23d218",
           "size": "108",
           "fuzzy_match_percent": 0,
-          "address": 4624,
+          "address": 5128,
           "metadata": {}
         },
         {
           "name": "sceUsbKbClearRbuf0x23d288",
           "size": "232",
           "fuzzy_match_percent": 0,
-          "address": 4736,
+          "address": 5240,
           "metadata": {}
         },
         {
           "name": "usbkbdm_init0x23d370",
           "size": "36",
           "fuzzy_match_percent": 0,
-          "address": 4968,
+          "address": 5472,
           "metadata": {}
         },
         {
           "name": "usbkbdm_irxLoad0x23d3a0",
           "size": "20",
           "fuzzy_match_percent": 0,
-          "address": 5016,
+          "address": 5520,
           "metadata": {}
         },
         {
           "name": "usbkbdm_Init0x23d3c0",
           "size": "136",
           "fuzzy_match_percent": 0,
-          "address": 5048,
+          "address": 5552,
           "metadata": {}
         },
         {
           "name": "usbkbdm_getInfo0x23d450",
           "size": "160",
           "fuzzy_match_percent": 0,
-          "address": 5192,
+          "address": 5696,
           "metadata": {}
         },
         {
           "name": "usbkbdm_setting0x23d4f0",
           "size": "212",
           "fuzzy_match_percent": 0,
-          "address": 5352,
+          "address": 5856,
           "metadata": {}
         },
         {
           "name": "usbkbdm_setLEDMD0x23d5d0",
           "size": "116",
           "fuzzy_match_percent": 0,
-          "address": 5576,
+          "address": 6080,
           "metadata": {}
         },
         {
           "name": "usbkbdm_end0x23d650",
           "size": "20",
           "fuzzy_match_percent": 0,
-          "address": 5704,
+          "address": 6208,
           "metadata": {}
         },
         {
           "name": "getPS2KbData0x23d670",
           "size": "372",
           "fuzzy_match_percent": 0,
-          "address": 5736,
+          "address": 6240,
           "metadata": {}
         },
         {
           "name": "usbKbConnectChk0x23d7f0",
           "size": "128",
           "fuzzy_match_percent": 0,
-          "address": 6120,
+          "address": 6624,
           "metadata": {}
         }
       ],
@@ -118995,17 +118957,17 @@
       "id": "main",
       "name": "main",
       "measures": {
-        "fuzzy_match_percent": 3.132064159770408,
-        "total_code": "1627936",
-        "matched_code": "50988",
-        "matched_code_percent": 3.132064159770408,
-        "total_data": "1014314",
+        "fuzzy_match_percent": 3.6269773796126574,
+        "total_code": "1627912",
+        "matched_code": "59044",
+        "matched_code_percent": 3.6269773796126574,
+        "total_data": "1014042",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 6997,
-        "matched_functions": 271,
-        "matched_functions_percent": 3.8730884664856364,
-        "total_units": 161
+        "matched_functions": 295,
+        "matched_functions_percent": 4.216092611119051,
+        "total_units": 160
       }
     },
     {

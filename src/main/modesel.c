@@ -20,44 +20,63 @@ char* game_menu_msg20x349230[4] = {
     "村から１人で狩りに出かけます。",
     "（ＳＩＮＧＬＥ ＭＯＤＥ）",
 };
+
 // GAME MENU
 s16 menu_str_000x349240[10] = {
-    4, 0, 9, 3, 255, 9, 3, 10, 16, -1,
+    BIGCHAR_G, BIGCHAR_A, BIGCHAR_M, BIGCHAR_E, BIGCHAR_LONGSPACE, 
+	BIGCHAR_M, BIGCHAR_E, BIGCHAR_N, BIGCHAR_U, BIGCHAR_END,
 };
 // MODE SELECT
 s16 menu_str_010x349260[12] = {
-    9, 11, 2, 3, 255, 14, 3, 8, 3, 1, 15, -1,
+    BIGCHAR_M, BIGCHAR_O, BIGCHAR_D, BIGCHAR_E, BIGCHAR_LONGSPACE, 
+	BIGCHAR_S, BIGCHAR_E, BIGCHAR_L, BIGCHAR_E, BIGCHAR_C, BIGCHAR_T, BIGCHAR_END,
 };
 // OPTIONS
 s16 menu_str_020x349280[8] = {
-    11, 12, 15, 6, 11, 10, 14, -1,
+    BIGCHAR_O, BIGCHAR_P, BIGCHAR_T, BIGCHAR_I, BIGCHAR_O, BIGCHAR_N, BIGCHAR_S, BIGCHAR_END,
 };
 // SCREEN ADJUST
 s16 menu_str_030x349290[14] = {
-    14, 1, 13, 3, 3, 10, 254, 0, 2, 7, 16, 14, 15, -1,
+    BIGCHAR_S, BIGCHAR_C, BIGCHAR_R, BIGCHAR_E, BIGCHAR_E, BIGCHAR_N, BIGCHAR_SHORTSPACE, 
+	BIGCHAR_A, BIGCHAR_D, BIGCHAR_J, BIGCHAR_U, BIGCHAR_S, BIGCHAR_T, BIGCHAR_END,
 };
 // CHARACTER CREATION
 s16 menu_str_040x3492b0[19] = {
-    1, 5, 0, 13, 0, 1, 15, 3, 13, 252, 1, 13, 3, 0, 15, 6, 11, 10, -1,
+    BIGCHAR_C, BIGCHAR_H, BIGCHAR_A, BIGCHAR_R, BIGCHAR_A, BIGCHAR_C, BIGCHAR_T, BIGCHAR_E, BIGCHAR_R, BIGCHAR_SPACE, 
+	BIGCHAR_C, BIGCHAR_R, BIGCHAR_E, BIGCHAR_A, BIGCHAR_T, BIGCHAR_I, BIGCHAR_O, BIGCHAR_N, BIGCHAR_END,
 };
 // CHARACTER SELECT
 s16 menu_str_050x3492e0[17] = {
-    1, 5, 0, 13, 0, 1, 15, 3, 13, 252, 14, 3, 8, 3, 1, 15, -1,
-};
+    BIGCHAR_C, BIGCHAR_H, BIGCHAR_A, BIGCHAR_R, BIGCHAR_A, BIGCHAR_C, BIGCHAR_T, BIGCHAR_E, BIGCHAR_R, BIGCHAR_SPACE, 
+    BIGCHAR_S, BIGCHAR_E, BIGCHAR_L, BIGCHAR_E, BIGCHAR_C, BIGCHAR_T, BIGCHAR_END,};
 // GALLERY
 s16 menu_str_060x349310[8] = {
-    4, 0, 8, 8, 3, 13, 18, -1,
+    BIGCHAR_G, BIGCHAR_A, BIGCHAR_L, BIGCHAR_L, BIGCHAR_E, BIGCHAR_R, BIGCHAR_Y, BIGCHAR_END,
 };
+
+//Lengths of each bigchar string, minus the terminator
 s16 menu_str_num0x349320[7] = {
-    9, 11, 7, 13, 18, 16, 7,
+    sizeof(menu_str_000x349240)/sizeof(s16) - 1,
+	sizeof(menu_str_010x349260)/sizeof(s16) - 1,
+	sizeof(menu_str_020x349280)/sizeof(s16) - 1,
+	sizeof(menu_str_030x349290)/sizeof(s16) - 1,
+	sizeof(menu_str_040x3492b0)/sizeof(s16) - 1,
+	sizeof(menu_str_050x3492e0)/sizeof(s16) - 1,
+	sizeof(menu_str_060x349310)/sizeof(s16) - 1,
 };
+
 s16* menu_str0x349330[7] = {
     menu_str_000x349240, menu_str_010x349260, menu_str_020x349280, menu_str_030x349290,
     menu_str_040x3492b0, menu_str_050x3492e0, menu_str_060x349310,
 };
-s16 help_mess0x349350[8] = {
-    50, 342, 5140, 1051, 0, 4, 8208, -16320,
+
+
+FRAME_MESSAGE help_mess0x349350 = {
+    .pos_x = 50, .pos_y = 342, .char_px_width = 20, .char_px_height = 20,
+	.char_amt_width = 27, .char_amt_height = 4, .text_pallete = 0,
+	.flags = 0x0004, .unk = 0xC0402010,
 };
+
 char* omake_str0x349360[10] = {
     "Ｅ３公開映像",
     "オープニング",
@@ -70,9 +89,12 @@ char* omake_str0x349360[10] = {
     "英雄の証",
     "-------",
 };
+
+//savefile flags?
 u16 check_bit_no0x349390[9] = {
     0xFFFF, 0xFFFF, 5, 6, 2, 7, 4, 3, 8,
 };
+//todo, constants
 s16 movie_no0x3493b0[9] = {
     8, 0, 4, 6, 1, 7, 3, 2, 5,
 };
@@ -114,7 +136,7 @@ extern void Demo_task0x533be0(TASK*);
 extern void flfntSetSize0x216890(u8, u8);
 extern void font_set_palette0x1626a0(s16);
 extern void flfntLocate0x2168b0(u16, u16);
-extern void DispFrameMessage0x276160(s16*, u8);
+extern void DispFrameMessage0x276160(FRAME_MESSAGE*, u8);
 extern void font_print_ex0x161b80(s16, s16, s16, char*, ...);
 extern void Disp_button0x163420(BUTTON_GLYPH, s16, s16, s32, f32);
 extern u32 strlen0x1a13b8(char*);
@@ -537,7 +559,7 @@ void disp_mode_menu0x23ab50(void) {
                 case MAIN_NEW_GAME:
                 case MAIN_CONTINUE:
                     Sel_menu_disp0x23afc0(1);
-                    DispFrameMessage0x276160(help_mess0x349350, 0);
+                    DispFrameMessage0x276160(&help_mess0x349350, 0);
 
                     pos_y = 350;
                     y_step = 24;

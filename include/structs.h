@@ -98,6 +98,37 @@ typedef enum {
 #define SW_ALL 0xFFFF
 
 typedef enum {
+	BIGCHAR_A,
+	BIGCHAR_C,
+	BIGCHAR_D,
+	BIGCHAR_E,
+	BIGCHAR_G,
+	BIGCHAR_H,
+	BIGCHAR_I,
+	BIGCHAR_J,
+	BIGCHAR_L,
+	BIGCHAR_M,
+	BIGCHAR_N,
+	BIGCHAR_O,
+	BIGCHAR_P,
+	BIGCHAR_R,
+	BIGCHAR_S,
+	BIGCHAR_T,
+	BIGCHAR_U,
+	BIGCHAR_W,
+	BIGCHAR_Y,
+	BIGCHAR_B,
+	BIGCHAR_F,
+	BIGCHAR_K,
+	BIGCHAR_Q,
+	BIGCHAR_V,
+	BIGCHAR_SPACE = 252,
+	BIGCHAR_SHORTSPACE = 254,
+	BIGCHAR_LONGSPACE = 255,
+	BIGCHAR_END = 0xFFFF
+} BIG_CHAR_GLYPHS;
+
+typedef enum {
 	JOB_GREATSWORD = 0,
 	JOB_BOWGUN_HEAVY = 1,
 	JOB_HAMMER = 2,
@@ -162,6 +193,18 @@ typedef struct {
     VEC3 origin;
     f32 cap_distance;
 } PK;
+
+typedef struct {
+    /* 0x00 */ s16 pos_x; //0
+    /* 0x02 */ u16 pos_y; //2
+    /* 0x04 */ u8 char_px_width; //4
+    /* 0x05 */ u8 char_px_height; //5
+    /* 0x06 */ u8 char_amt_width; //6
+    /* 0x07 */ u8 char_amt_height; //7
+    /* 0x08 */ s16 text_pallete; //8
+    /* 0x0A */ u16 flags; //10; bottom two bits signify something, and top bit does as well
+    /* 0x0C */ u32 unk; //0xC, only checked if top flag bit set?
+} FRAME_MESSAGE;
 
 typedef struct {
     /* 0x00 */ u8* memoryblock;
