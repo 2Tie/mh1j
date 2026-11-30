@@ -55,16 +55,37 @@ typedef struct{
 } FCV_DATA_COMPLEX;
 
 typedef struct{
+    s16 value;
+    s16 time;
+} FCV_DATA_LINEAR_SHORT;
+
+typedef struct{
+    s16 value;
+    s16 time;
+    s16 handle_l;
+    s16 handle_r;
+} FCV_DATA_HERMITE_SHORT;
+
+typedef struct{
+    s32 type;
+    s16 value;
+    s16 time;
+    s16 handle_l;
+    s16 handle_r;
+} FCV_DATA_COMPLEX_SHORT;
+
+
+typedef struct{
     u16 value;
     u16 time;
-} FCV_DATA_LINEAR_SHORT;
+} FCV_DATA_LINEAR_SHORT_FILE;
 
 typedef struct{
     u16 value;
     u16 time;
     u16 handle_l;
     u16 handle_r;
-} FCV_DATA_HERMITE_SHORT;
+} FCV_DATA_HERMITE_SHORT_FILE;
 
 typedef struct{
     s32 type;
@@ -72,7 +93,7 @@ typedef struct{
     u16 time;
     u16 handle_l;
     u16 handle_r;
-} FCV_DATA_COMPLEX_SHORT;
+} FCV_DATA_COMPLEX_SHORT_FILE;
 
 typedef struct{
 	u8 fcv_format; //see FCV_ defines

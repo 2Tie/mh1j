@@ -377,11 +377,11 @@ void plCreateFcurveDataAAN_Complex0x18fc30(AAN_CONTAINER* aan, MOTION_HOLDER* mo
 
 void plCreateFcurveDataAAN_LinearShort0x18fd00(AAN_CONTAINER* aan, MOTION_HOLDER* mot) {
     FCV_DATA_LINEAR_SHORT* mot_fcv;
-    FCV_DATA_LINEAR_SHORT* file_fcv;
+    FCV_DATA_LINEAR_SHORT_FILE* file_fcv;
     s32 i;
 
     mot->fcv_format = FCV_LINEAR_SHORT;
-    file_fcv = (FCV_DATA_LINEAR_SHORT*)(aan + 1);
+    file_fcv = (FCV_DATA_LINEAR_SHORT_FILE*)(aan + 1);
     mot->anim_target = 0;
     mot->point_count = aan->children;
     mot_fcv = fmsAllocMemory0x16ac30(&fms0x454950, mot->point_count * sizeof(FCV_DATA_LINEAR_SHORT), 0);
@@ -398,11 +398,11 @@ void plCreateFcurveDataAAN_LinearShort0x18fd00(AAN_CONTAINER* aan, MOTION_HOLDER
 
 void plCreateFcurveDataAAN_HermiteShort0x18fdb0(AAN_CONTAINER* aan, MOTION_HOLDER* mot) {
     FCV_DATA_HERMITE_SHORT* mot_fcv;
-    FCV_DATA_HERMITE_SHORT* file_fcv;
+    FCV_DATA_HERMITE_SHORT_FILE* file_fcv;
     s32 i;
 
     mot->fcv_format = FCV_HERMITE_SHORT;
-    file_fcv = (FCV_DATA_HERMITE_SHORT*)(aan + 1);
+    file_fcv = (FCV_DATA_HERMITE_SHORT_FILE*)(aan + 1);
     mot->anim_target = 0;
     mot->point_count = aan->children;
     mot_fcv = fmsAllocMemory0x16ac30(&fms0x454950, mot->point_count * sizeof(FCV_DATA_HERMITE_SHORT), 0);
@@ -421,11 +421,11 @@ void plCreateFcurveDataAAN_HermiteShort0x18fdb0(AAN_CONTAINER* aan, MOTION_HOLDE
 
 void plCreateFcurveDataAAN_ComplexShort0x18fe70(AAN_CONTAINER* aan, MOTION_HOLDER* mot) {
     FCV_DATA_COMPLEX_SHORT* mot_fcv;
-    FCV_DATA_COMPLEX_SHORT* file_fcv;
+    FCV_DATA_COMPLEX_SHORT_FILE* file_fcv;
     s32 i;
 
     mot->fcv_format = FCV_COMPLEX_SHORT;
-    file_fcv = (FCV_DATA_COMPLEX_SHORT*)(aan + 1);
+    file_fcv = (FCV_DATA_COMPLEX_SHORT_FILE*)(aan + 1);
     mot->anim_target = 0;
     mot->point_count = aan->children;
     mot_fcv = fmsAllocMemory0x16ac30(&fms0x454950, mot->point_count * sizeof(FCV_DATA_COMPLEX_SHORT), 0);

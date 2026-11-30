@@ -11,6 +11,14 @@ f32 flFCVGetValueHermite0x170390(f32, MOTION_HOLDER*, s16*);
 f32 flFCVGetValueHermiteShort0x1705b0(f32, MOTION_HOLDER*, s16*);
 f32 flFCVGetValueLinear0x170300(f32, MOTION_HOLDER*, s16*);
 f32 flFCVGetValueLinearShort0x170500(f32, MOTION_HOLDER*, s16*);
+f32 flFCVFcurveInterpolateHermite0x171160(f32, f32, f32, f32, f32, f32, f32);
+f32 flFCVFcurveInterpolateLinear0x1710e0(f32, f32, f32, f32, f32);
+s16 flFCVSeekFcurveKeyLinear0x1707e0(MOTION_HOLDER*, FCV_DATA_LINEAR**, FCV_DATA_LINEAR**, s16, f32);
+s16 flFCVSeekFcurveKeyHermite0x170940(MOTION_HOLDER*, FCV_DATA_HERMITE**, FCV_DATA_HERMITE**, s16, f32);
+s16 flFCVSeekFcurveKeyComplex0x170aa0(MOTION_HOLDER*, FCV_DATA_COMPLEX**, FCV_DATA_COMPLEX**, s16, f32);
+s16 flFCVSeekFcurveKeyLinearShort0x170c10(MOTION_HOLDER*, FCV_DATA_LINEAR_SHORT**, FCV_DATA_LINEAR_SHORT**, s16, f32);
+s16 flFCVSeekFcurveKeyHermiteShort0x170da0(MOTION_HOLDER*, FCV_DATA_HERMITE_SHORT**, FCV_DATA_HERMITE_SHORT**, s16, f32);
+s16 flFCVSeekFcurveKeyComplexShort0x170f30(MOTION_HOLDER*, FCV_DATA_COMPLEX_SHORT**, FCV_DATA_COMPLEX_SHORT**, s16, f32);
 
 
 flFCVSetBaseAddress0x170230(void* ptr){
@@ -43,17 +51,99 @@ f32 flFCVGetValue20x170240(f32 time, MOTION_HOLDER* mot, s16* keyframe) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVGetValueLinear0x170300);
+f32 flFCVGetValueLinear0x170300(f32 time, MOTION_HOLDER* mot, s16* keyframe) {
+    FCV_DATA_LINEAR* key1;
+    FCV_DATA_LINEAR* key2;
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVGetValueHermite0x170390);
+    key1 = NULL;
+    key2 = NULL;
+    *keyframe = flFCVSeekFcurveKeyLinear0x1707e0(mot, &key1, &key2, *keyframe, time);
+    if (key2 == NULL) {
+        return key1->value;
+    }
+    return flFCVFcurveInterpolateLinear0x1710e0(time, key1->value, key1->time, key2->value, key2->time);
+}
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVGetValueComplex0x170420);
+f32 flFCVGetValueHermite0x170390(f32 time, MOTION_HOLDER* mot, s16* keyframe) {
+    FCV_DATA_HERMITE* key1;
+    FCV_DATA_HERMITE* key2;
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVGetValueLinearShort0x170500);
+    key1 = NULL;
+    key2 = NULL;
+    *keyframe = flFCVSeekFcurveKeyHermite0x170940(mot, &key1, &key2, *keyframe, time);
+    if (key2 == NULL) {
+        return key1->value;
+    }
+    return flFCVFcurveInterpolateHermite0x171160(time, key1->value, key1->time, key1->handle_r, key2->value, key2->time, key2->handle_l);
+}
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVGetValueHermiteShort0x1705b0);
+f32 flFCVGetValueComplex0x170420(f32 time, MOTION_HOLDER* mot, s16* keyframe) {
+    FCV_DATA_COMPLEX* key1;
+    FCV_DATA_COMPLEX* key2;
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVGetValueComplexShort0x170680);
+    key1 = NULL;
+    key2 = NULL;
+    *keyframe = flFCVSeekFcurveKeyComplex0x170aa0(mot, &key1, &key2, *keyframe, time);
+    if (key2 == NULL) {
+        return key1->value;
+    }
+    
+    switch (key1->type) {
+    case 0x10000: //todo constants
+        return flFCVFcurveInterpolateLinear0x1710e0(time, key1->value, key1->time, key2->value, key2->time);
+    case 0x20000:
+        return flFCVFcurveInterpolateHermite0x171160(time, key1->value, key1->time, key1->handle_r, key2->value, key2->time, key2->handle_l);
+    default:
+        return 0.0f;
+    }
+}
+
+f32 flFCVGetValueLinearShort0x170500(f32 time, MOTION_HOLDER* mot, s16* keyframe) {
+    FCV_DATA_LINEAR_SHORT* key1;
+    FCV_DATA_LINEAR_SHORT* key2;
+
+    key1 = NULL;
+    key2 = NULL;
+    *keyframe = flFCVSeekFcurveKeyLinearShort0x170c10(mot, &key1, &key2, *keyframe, time);
+    if (key2 == NULL) {
+        return key1->value;
+    }
+    return flFCVFcurveInterpolateLinear0x1710e0(time, (f32)key1->value, (f32)key1->time, (f32)key2->value, (f32)key2->time);
+}
+
+f32 flFCVGetValueHermiteShort0x1705b0(f32 time, MOTION_HOLDER* mot, s16* keyframe) {
+    FCV_DATA_HERMITE_SHORT* key1;
+    FCV_DATA_HERMITE_SHORT* key2;
+
+    key1 = NULL;
+    key2 = NULL;
+    *keyframe = flFCVSeekFcurveKeyHermiteShort0x170da0(mot, &key1, &key2, *keyframe, time);
+    if (key2 == NULL) {
+        return key1->value;
+    }
+    return flFCVFcurveInterpolateHermite0x171160(time, (f32)key1->value, (f32)key1->time, (f32)key1->handle_r, (f32)key2->value, (f32)key2->time, (f32)key2->handle_l);
+}
+
+f32 flFCVGetValueComplexShort0x170680(f32 time, MOTION_HOLDER* mot, s16* keyframe) {
+    FCV_DATA_COMPLEX_SHORT* key1;
+    FCV_DATA_COMPLEX_SHORT* key2;
+
+    key1 = NULL;
+    key2 = NULL;
+    *keyframe = flFCVSeekFcurveKeyComplexShort0x170f30(mot, &key1, &key2, *keyframe, time);
+    if (key2 == NULL) {
+        return key1->value;
+    }
+    
+    switch (key1->type) {
+    case 0x10000:
+        return flFCVFcurveInterpolateLinear0x1710e0(time, (f32) key1->value, (f32) key1->time, (f32) key2->value, (f32) key2->time);
+    case 0x20000:
+        return flFCVFcurveInterpolateHermite0x171160(time, (f32) key1->value, (f32) key1->time, (f32) key1->handle_r, (f32) key2->value, (f32) key2->time, (f32) key2->handle_l);
+    default:
+        return 0.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVSeekFcurveKeyLinear0x1707e0);
 
