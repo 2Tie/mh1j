@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.3871607982588363,
+    "fuzzy_match_percent": 1.3924233824131955,
     "total_code": "4256464",
-    "matched_code": "59044",
-    "matched_code_percent": 1.3871607982588363,
+    "matched_code": "59268",
+    "matched_code_percent": 1.3924233824131955,
     "total_data": "1978778",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 16080,
-    "matched_functions": 295,
-    "matched_functions_percent": 1.8345771144278606,
+    "matched_functions": 296,
+    "matched_functions_percent": 1.8407960199004976,
     "total_units": 172
   },
   "units": [
@@ -10266,23 +10266,23 @@
     {
       "name": "flps2fcurve.c",
       "measures": {
-        "fuzzy_match_percent": 0.0,
+        "fuzzy_match_percent": 5.447470817120623,
         "total_code": "4112",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "224",
+        "matched_code_percent": 5.447470817120623,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 0,
         "total_functions": 16,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 6.25,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
           "size": "4112",
-          "fuzzy_match_percent": 0.0,
+          "fuzzy_match_percent": 5.447470817120623,
           "metadata": {}
         }
       ],
@@ -10395,7 +10395,7 @@
         {
           "name": "flFCVFcurveInterpolateHermite0x171160",
           "size": "224",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3888,
           "metadata": {}
         }
@@ -118957,16 +118957,16 @@
       "id": "main",
       "name": "main",
       "measures": {
-        "fuzzy_match_percent": 3.6267724157925905,
+        "fuzzy_match_percent": 3.640531595745465,
         "total_code": "1628004",
-        "matched_code": "59044",
-        "matched_code_percent": 3.6267724157925905,
+        "matched_code": "59268",
+        "matched_code_percent": 3.640531595745465,
         "total_data": "1014042",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 6997,
-        "matched_functions": 295,
-        "matched_functions_percent": 4.216092611119051,
+        "matched_functions": 296,
+        "matched_functions_percent": 4.230384450478777,
         "total_units": 160
       }
     },
