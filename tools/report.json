@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.42787734576829,
-    "total_code": "4256388",
-    "matched_code": "60776",
-    "matched_code_percent": 1.42787734576829,
-    "total_data": "1978778",
+    "fuzzy_match_percent": 1.4816374132712085,
+    "total_code": "4256372",
+    "matched_code": "63064",
+    "matched_code_percent": 1.4816374132712085,
+    "total_data": "1978782",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 16080,
-    "matched_functions": 305,
-    "matched_functions_percent": 1.8967661691542288,
+    "matched_functions": 311,
+    "matched_functions_percent": 1.93407960199005,
     "total_units": 172
   },
   "units": [
@@ -10266,24 +10266,29 @@
     {
       "name": "flps2fcurve.c",
       "measures": {
-        "fuzzy_match_percent": 42.91377601585729,
-        "total_code": "4036",
-        "matched_code": "1732",
-        "matched_code_percent": 42.91377601585729,
-        "total_data": "0",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "4020",
+        "matched_code": "4020",
+        "matched_code_percent": 100.0,
+        "total_data": "4",
         "matched_data": "0",
-        "matched_data_percent": 0,
+        "matched_data_percent": 0.0,
         "total_functions": 16,
-        "matched_functions": 10,
-        "matched_functions_percent": 62.5,
+        "matched_functions": 16,
+        "matched_functions_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4036",
-          "fuzzy_match_percent": 42.91377601585729,
+          "size": "4020",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
+        },
+        {
+          "name": ".sbss",
+          "size": "4",
+          "fuzzy_match_percent": 0
         }
       ],
       "functions": [
@@ -10345,43 +10350,43 @@
         },
         {
           "name": "flFCVSeekFcurveKeyLinear0x1707e0",
-          "size": "352",
-          "fuzzy_match_percent": 0,
+          "size": "344",
+          "fuzzy_match_percent": 100,
           "address": 1456,
           "metadata": {}
         },
         {
           "name": "flFCVSeekFcurveKeyHermite0x170940",
-          "size": "352",
-          "fuzzy_match_percent": 0,
+          "size": "344",
+          "fuzzy_match_percent": 100,
           "address": 1808,
           "metadata": {}
         },
         {
           "name": "flFCVSeekFcurveKeyComplex0x170aa0",
           "size": "368",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2160,
           "metadata": {}
         },
         {
           "name": "flFCVSeekFcurveKeyLinearShort0x170c10",
           "size": "400",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2528,
           "metadata": {}
         },
         {
           "name": "flFCVSeekFcurveKeyHermiteShort0x170da0",
           "size": "400",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2928,
           "metadata": {}
         },
         {
           "name": "flFCVSeekFcurveKeyComplexShort0x170f30",
           "size": "432",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3328,
           "metadata": {}
         },
@@ -118957,16 +118962,16 @@
       "id": "main",
       "name": "main",
       "measures": {
-        "fuzzy_match_percent": 3.7333346437926003,
-        "total_code": "1627928",
-        "matched_code": "60776",
-        "matched_code_percent": 3.7333346437926003,
-        "total_data": "1014042",
+        "fuzzy_match_percent": 3.8739194747627637,
+        "total_code": "1627912",
+        "matched_code": "63064",
+        "matched_code_percent": 3.8739194747627637,
+        "total_data": "1014046",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 6997,
-        "matched_functions": 305,
-        "matched_functions_percent": 4.359011004716306,
+        "matched_functions": 311,
+        "matched_functions_percent": 4.444762040874661,
         "total_units": 160
       }
     },

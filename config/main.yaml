@@ -394,7 +394,7 @@ segments:
     - {vram: 0x38a200, type: sbss, name: main/std_unsorted}
     - {vram: 0x38a204, type: sbss, name: main/common_work_unsorted}
     - {vram: 0x38a248, type: sbss, name: lib/AcrSDK/ps2/flps2dma}
-    - {vram: 0x38a258, type: sbss, name: lib/AcrSDK/ps2/flps2fcurve}
+    - {vram: 0x38a258, type: .sbss, name: lib/AcrSDK/ps2/flps2fcurve}
     - {vram: 0x38a25c, type: sbss, name: lib/AcrSDK/ps2/flmotion_unsorted}
     - {vram: 0x38a260, type: sbss, name: lib/AcrSDK/ps2/ps2_vsync_unsorted}
     - {vram: 0x38a264, type: sbss, name: lib/AcrSDK/ps2/flps2clay}

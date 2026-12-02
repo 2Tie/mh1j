@@ -1,10 +1,10 @@
 #include "common.h"
 #include "lib/AcrSDK/common/plaan.h"
 
+//bss
+void* base_addr0x38a258;
 
-extern void* base_addr0x38a258;
-
-
+//protos
 f32 flFCVGetValueComplex0x170420(f32, MOTION_HOLDER*, s16*);
 f32 flFCVGetValueComplexShort0x170680(f32, MOTION_HOLDER*, s16*);
 f32 flFCVGetValueHermite0x170390(f32, MOTION_HOLDER*, s16*);
@@ -145,17 +145,286 @@ f32 flFCVGetValueComplexShort0x170680(f32 time, MOTION_HOLDER* mot, s16* keyfram
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVSeekFcurveKeyLinear0x1707e0);
+s16 flFCVSeekFcurveKeyLinear0x1707e0(MOTION_HOLDER* mot, FCV_DATA_LINEAR** key1, FCV_DATA_LINEAR** key2, s16 target_key, f32 target_time) {
+    f32 keytime;
+    u16 points;
+    FCV_DATA_LINEAR* fcv;
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVSeekFcurveKeyHermite0x170940);
+    fcv = (FCV_DATA_LINEAR*)((s32)mot->fcv_data + (s32)base_addr0x38a258);
+    *key1 = NULL;
+    *key2 = NULL;
+    if (target_time <= fcv->time || 
+        mot->point_count == 1) {
+        *key1 = fcv;
+        *key2 = NULL;
+        return 0;
+    }
+    points = mot->point_count;
+    if (target_time >= (fcv + points - 1)->time) {
+        *key1 = fcv + (points - 1);
+        *key2 = NULL;
+        return mot->point_count - 1;
+    }
+    
+    if (target_key < 0) {
+        target_key = 0;
+    } else if (target_key >= points) {
+        target_key = points - 1;
+    }
+    fcv = fcv + target_key;
+    do {
+        keytime = fcv->time;
+        if (keytime == target_time) {
+            *key1 = fcv;
+            *key2 = NULL;
+            return target_key;
+        }
+        if ((keytime < target_time) && (target_time < (fcv+1)->time)) {
+            *key1 = fcv;
+            *key2 = fcv + 1;
+            return target_key;
+        }
+        if (target_time < keytime) {
+            fcv--;
+            target_key--;
+        } else {
+            fcv++;
+            target_key++;
+        }
+    } while(true);
+}
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVSeekFcurveKeyComplex0x170aa0);
+s16 flFCVSeekFcurveKeyHermite0x170940(MOTION_HOLDER* mot, FCV_DATA_HERMITE** key1, FCV_DATA_HERMITE** key2, s16 target_key, f32 target_time) {
+    s32 points;
+    FCV_DATA_HERMITE* fcv;
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVSeekFcurveKeyLinearShort0x170c10);
+    fcv = (FCV_DATA_HERMITE*)((s32)mot->fcv_data + (s32)base_addr0x38a258); //start with first
+    *key1 = NULL;
+    *key2 = NULL;
+    if (target_time <= fcv->time || //if time is after first key
+        mot->point_count == 1) { //or only one key
+        *key1 = fcv; //return only key
+        *key2 = NULL;
+        return 0; //keynum zero
+    }
+    points = mot->point_count;
+    if (target_time >= (fcv + points - 1)->time) { //after final key?
+        *key1 = fcv + (points - 1); //return last key
+        *key2 = NULL; //no next
+        return mot->point_count - 1; //keynum last
+    }
+    
+    if (target_key < 0) { //if too small,
+        target_key = 0; //set to first
+    } else if (target_key >= points) { //if too big,
+        target_key = points - 1; //set to last
+    }
+    fcv = fcv + target_key; //start with passed keyframe's data
+    do {
+        if (fcv->time == target_time) { //right on the frame?
+            *key1 = fcv; //return the key
+            *key2 = NULL; //no second
+            return target_key; //pass back the keynum
+        }
+        if ((fcv->time < target_time) && (target_time < (fcv+1)->time)) { //between this frame and next?
+            *key1 = fcv; //return key
+            *key2 = fcv + 1; //return next
+            return target_key; //pass back keynum
+        }
+        if (target_time < fcv->time) { //if key time too late,
+            target_key--; //go back a key
+            fcv--;
+        } else { //if key too early, 
+            target_key++; //go forward a key
+            fcv++;
+        }
+    } while(true);
+}
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVSeekFcurveKeyHermiteShort0x170da0);
+s16 flFCVSeekFcurveKeyComplex0x170aa0(MOTION_HOLDER* mot, FCV_DATA_COMPLEX** key1, FCV_DATA_COMPLEX** key2, s16 target_key, f32 target_time) {
+    u16 points;
+    FCV_DATA_COMPLEX* fcv;
+    
+    fcv = (FCV_DATA_COMPLEX*)((s32)mot->fcv_data + (s32)base_addr0x38a258);
+    *key1 = NULL;
+    *key2 = NULL;
+    if (target_time <= fcv->time ||
+       mot->point_count == 1) {
+        *key1 = fcv;
+        *key2 = NULL;
+        return 0;
+    }
+    
+    points = mot->point_count;
+    if (target_time >= (points + fcv - 1)->time) {
+        *key1 = fcv + (points - 1);
+        *key2 = NULL;
+        return mot->point_count - 1;
+    }
+    if (target_key < 0) {
+        target_key = 0;
+    } else if (target_key >= points) {
+        target_key = points - 1;
+    }
+    fcv = fcv + target_key;
+    do {
+        if (fcv->time == target_time) {
+            *key1 = fcv;
+            *key2 = NULL;
+            return target_key;
+        }
+        if ((fcv->time < target_time) && (target_time < (fcv+1)->time)) {
+            *key1 = fcv;
+            *key2 = fcv + 1;
+            return target_key;
+        }
+        if (target_time < fcv->time) {
+            fcv--;
+            target_key--;
+        } else {
+            fcv++;
+            target_key++;
+        }
+    } while(true);
+}
 
-INCLUDE_ASM("asm/nonmatchings/lib/AcrSDK/ps2/flps2fcurve", flFCVSeekFcurveKeyComplexShort0x170f30);
+s16 flFCVSeekFcurveKeyLinearShort0x170c10(MOTION_HOLDER* mot, FCV_DATA_LINEAR_SHORT** key1, FCV_DATA_LINEAR_SHORT** key2, s16 target_key, f32 target_time) {
+    u16 points;
+    FCV_DATA_LINEAR_SHORT* fcv;
+
+    fcv = (FCV_DATA_LINEAR_SHORT*)((s32)mot->fcv_data + (s32)base_addr0x38a258);
+    *key1 = NULL;
+    *key2 = NULL;
+    if ((target_time <= fcv->time) || 
+        mot->point_count == 1) {
+        *key1 = fcv;
+        *key2 = NULL;
+        return 0;
+    }
+    points = mot->point_count;
+    if (!(target_time < (points + fcv - 1)->time)) {
+        *key1 = fcv + (points - 1);
+        *key2 = NULL;
+        return mot->point_count - 1;
+    }
+    if (target_key < 0) {
+        target_key = 0;
+    } else if (target_key >= points) {
+        target_key = points - 1;
+    }
+    fcv = fcv + target_key;
+    do {
+        if (fcv->time == target_time) {
+            *key1 = fcv;
+            *key2 = NULL;
+            return target_key;
+        }
+        if ((fcv->time < target_time) && (target_time < (fcv+1)->time)) {
+            *key1 = fcv;
+            *key2 = fcv + 1;
+            return target_key;
+        }
+        if (target_time < fcv->time) {
+            fcv--;
+            target_key--;
+        } else {
+            fcv++;
+            target_key++;
+        }
+    } while(true);
+}
+
+s16 flFCVSeekFcurveKeyHermiteShort0x170da0(MOTION_HOLDER* mot, FCV_DATA_HERMITE_SHORT** key1, FCV_DATA_HERMITE_SHORT** key2, s16 target_key, f32 target_time) {
+    u16 points;
+    FCV_DATA_HERMITE_SHORT* fcv;
+
+    fcv = (FCV_DATA_HERMITE_SHORT*)((s32)mot->fcv_data + (s32)base_addr0x38a258);
+    *key1 = NULL;
+    *key2 = NULL;
+    if (target_time <= fcv->time || 
+        mot->point_count == 1) {
+        *key1 = fcv;
+        *key2 = NULL;
+        return 0;
+    }
+    points = mot->point_count;
+    if (target_time >= (fcv + points - 1)->time) {
+        *key1 = fcv + (points - 1);
+        *key2 = NULL;
+        return mot->point_count - 1;
+    }
+    if (target_key < 0) {
+        target_key = 0;
+    } else if (target_key >= points) {
+        target_key = points - 1;
+    }
+    fcv = fcv + target_key;
+    do {
+        if (fcv->time == target_time) {
+            *key1 = fcv;
+            *key2 = NULL;
+            return target_key;
+        }
+        if ((fcv->time < target_time) && (target_time < (fcv+1)->time)) {
+            *key1 = fcv;
+            *key2 = fcv + 1;
+            return target_key;
+        }
+        if (target_time < fcv->time) {
+            fcv--;
+            target_key--;
+        } else {
+            fcv++;
+            target_key++;
+        }
+    } while(true);
+}
+
+s16 flFCVSeekFcurveKeyComplexShort0x170f30(MOTION_HOLDER* mot, FCV_DATA_COMPLEX_SHORT** key1, FCV_DATA_COMPLEX_SHORT** key2, s16 target_key, f32 target_time) {
+    u16 points;
+    FCV_DATA_COMPLEX_SHORT* fcv;
+
+    fcv = (FCV_DATA_COMPLEX_SHORT*)((s32)mot->fcv_data + (s32)base_addr0x38a258);
+    *key1 = NULL;
+    *key2 = NULL;
+    if (target_time <= fcv->time || 
+        mot->point_count == 1) {
+        *key1 = fcv;
+        *key2 = NULL;
+        return 0;
+    }
+    points = mot->point_count;
+    if (target_time >= (points + fcv - 1)->time) {
+        *key1 = fcv + (points - 1);
+        *key2 = NULL;
+        return mot->point_count - 1;
+    }
+    if (target_key < 0) {
+        target_key = 0;
+    } else if (target_key >= points) {
+        target_key = points - 1;
+    }
+    fcv = fcv + target_key;
+    do {
+        if (fcv->time == target_time) {
+            *key1 = fcv;
+            *key2 = NULL;
+            return target_key;
+        }
+        if ((fcv->time < target_time) && (target_time < (fcv + 1)->time)) {
+            *key1 = fcv;
+            *key2 = fcv + 1;
+            return target_key;
+        }
+        if (target_time < fcv->time) {
+            fcv--;
+            target_key--;
+        } else {
+            fcv++;
+            target_key++;
+        }
+    } while(true);
+}
 
 f32 flFCVFcurveInterpolateLinear0x1710e0(f32 target_time, f32 key1_val, f32 key1_time, f32 key2_val, f32 key2_time) {
     f32 ret;
