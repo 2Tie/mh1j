@@ -325,6 +325,19 @@ typedef struct {
     /* 0x02 */ u16 quantity;
 } ITEM_SLOT; // Size:0x04
 
+typedef struct {
+    u8 unk_0;
+    u8 unk_1;
+    u16 id;
+    u16 unk_4;
+} EQUIPMENT;
+
+typedef struct {
+    u16 class;
+    u16 id;
+    u16 upgrade;
+} WEAPON_EQP;
+
 typedef enum {
     INIT,
     VIOLENCE,

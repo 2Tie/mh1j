@@ -52,8 +52,42 @@ typedef struct {
 } OPTION_CFG; // size: 0x10 (16)
 
 typedef struct {
-    u8 unk[0x480];
-} USER_SAVE; // size: 0x480 (1152)
+    /* 0x000 */ u8 unk_0;
+    /* 0x001 */ u8 gender;
+    /* 0x002 */ u8 face_type;
+    /* 0x003 */ u8 hair_type;
+    /* 0x004 */ u32 hair_color;
+    /* 0x008 */ char hunter_name[18];
+    /* 0x01A */ u16 fatalis_hp;
+    /* 0x01C */ s32 hr_points;
+    /* 0x020 */ s32 gold;
+    /* 0x024 */ u16 event_flags[16];
+    /* 0x044 */ EQUIPMENT equipment_box[64];
+    /* 0x1C4 */ ITEM_SLOT item_box[100];
+    /* 0x354 */ u32 quest_flags[8];
+    /* 0x374 */ u32 play_time;
+    /* 0x378 */ u8 unk_378[3];
+    /* 0x37B */ u8 hunter_rank;
+    /* 0x37C */ ITEM_SLOT item_pouch[20];
+    /* 0x3CC */ WEAPON_EQP current_weapon;
+    /* 0x3D2 */ u8 current_leg;
+    /* 0x3D3 */ u8 current_head;
+    /* 0x3D4 */ u8 current_body;
+    /* 0x3D5 */ u8 current_arm;
+    /* 0x3D6 */ u8 current_waist;
+    /* 0x3D7 */ u8 voice_type;
+    /* 0x3D8 */ u8 combo_flags[9];
+    /* 0x3E1 */ u8 unk_3e1[7];
+    /* 0x3E8 */ u8 lobby_tallies[5];
+    /* 0x3ED */ u8 mode_selected;
+    /* 0x3EE */ u8 unk_3ee[2];
+    /* 0x3F0 */ u32 monster_book_flags;
+    /* 0x3F4 */ char user_comment[98];
+    /* 0x456 */ u8 equipment_index[6];
+    /* 0x45C */ u8 rathian_count;
+    /* 0x45D */ u8 rathalos_count;
+    /* 0x45E */ u8 unk_45e[34];
+} USER_DATA; // size: 0x480 (1152)
 
 typedef struct {
     u8 unk[0x21C];
@@ -61,10 +95,10 @@ typedef struct {
 
 typedef struct {
     /* 0x000 */ OPTION_CFG cfg;
-    /* 0x010 */ USER_SAVE saves[3];
+    /* 0x010 */ USER_DATA saves[3];
     /* 0xD90 */ u8 unk_D90[0x20];
     /* 0xDB0 */ REIBUN reibun;
-    /* 0xFCC */ s16 unk_FCC;
+    /* 0xFCC */ u16 gallery_flags; // omake
     /* 0xFCE */ u8 unk_FCE;
     /* 0xFCF */ u8 unk_FCF[0x231];
 } OPTION_WORK; // size: 0x1200 (4608)
