@@ -59,7 +59,7 @@ typedef struct {
     /* 0x004 */ u32 hair_color;
     /* 0x008 */ char hunter_name[18];
     /* 0x01A */ u16 fatalis_hp;
-    /* 0x01C */ s32 hr_points;
+    /* 0x01C */ u32 hr_points;
     /* 0x020 */ s32 gold;
     /* 0x024 */ u16 event_flags[16];
     /* 0x044 */ EQUIPMENT equipment_box[64];

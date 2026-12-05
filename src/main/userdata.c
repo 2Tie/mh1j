@@ -6,6 +6,9 @@
 /* bss */
 extern USER_DATA User_data0x3c6fc0;
 
+/* data */
+extern u32 h_rank_tbl0x351790[21];
+
 /* extern */
 extern u8 COM_R_No_10x38a874;
 extern u8 network_work0x6b2a20[44]; // define struct
@@ -24,6 +27,7 @@ extern u8 Fade_busy_ck0x10ed70(void);
 extern void lbc_text_lobby_trans0x5b78f0(void*);
 extern void memcpy0x19db70(void*, void*, u32);
 extern u8 Get_weapon_id0x154530(WEAPON_EQP*);
+extern f32 flAbs0x173540(f32);
 
 s32 return_mc_save0x271ea0(void) {
     s32 result = false;
@@ -128,15 +132,144 @@ void Gold_add0x2722c0(s32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Get_hunter_rank0x272320);
+u8 Get_hunter_rank0x272320(USER_DATA* user_data) {
+    u32* rank_tbl = h_rank_tbl0x351790;
+    u8 rank = 0;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Get_hunter_status0x272380);
+    while (*rank_tbl != 9999999) {
+        if (user_data->hr_points < *rank_tbl) {
+            return rank;
+        }
+        rank_tbl++;
+        rank++;
+    }
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", stop_level0x2723f0);
+    return rank;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Hunter_point_add_sub0x272410);
+void Get_hunter_status0x272380(USER_DATA* user_data, u8* current_rank, u32* current_hrp, u32* hrp_next_rank) {
+    u32* rank_tbl;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Hunter_point_add0x272760);
+    *current_rank = 1;
+    rank_tbl = &h_rank_tbl0x351790[1];
+    *current_hrp = user_data->hr_points;
+
+    while (*rank_tbl != 9999999) {
+        if (user_data->hr_points < *rank_tbl) {
+            break;
+        }
+        rank_tbl++;
+        *current_rank += 1;
+    }
+
+    *hrp_next_rank = *rank_tbl;
+}
+
+void stop_level0x2723f0(USER_DATA* user_data, s32 rank) {
+    user_data->hr_points = h_rank_tbl0x351790[rank - 1] - 1;
+}
+
+s32 Hunter_point_add_sub0x272410(USER_DATA* user_data, s32 value) {
+    u8 rank = user_data->hunter_rank;
+    u8 result = 0;
+
+    if (value < 0 && user_data->hr_points < (u32) flAbs0x173540(value)) {
+        user_data->hr_points = 0;
+        result = 1;
+    } else {
+        user_data->hr_points += value;
+    }
+
+    if (user_data->hr_points > 9999999) {
+        user_data->hr_points = 9999999;
+    }
+
+    if (user_data->hr_points < h_rank_tbl0x351790[rank - 1]) {
+        user_data->hr_points = h_rank_tbl0x351790[rank - 1];
+        user_data->hunter_rank = Get_hunter_rank0x272320(&User_data0x3c6fc0);
+        return 1;
+    }
+
+    if (rank >= 20) {
+        return 2;
+    }
+
+    while (true) {
+        if (user_data->hr_points < h_rank_tbl0x351790[rank]) {
+            user_data->hunter_rank = Get_hunter_rank0x272320(&User_data0x3c6fc0);
+            return result;
+        }
+
+        switch (rank + 1) {
+            case 5:
+                if (Quest_clear_bit_ck0x273c80(39) == true) {
+                    rank += 1;
+                } else {
+                    stop_level0x2723f0(user_data, 5);
+                    result = 3;
+                }
+                break;
+
+            case 9:
+                if (Quest_clear_bit_ck0x273c80(9) == true) {
+                    rank += 1;
+                } else {
+                    stop_level0x2723f0(user_data, 9);
+                    result = 4;
+                }
+                break;
+
+            case 13:
+                if (Quest_clear_bit_ck0x273c80(101) == true) {
+                    rank += 1;
+                } else {
+                    stop_level0x2723f0(user_data, 13);
+                    result = 5;
+                }
+                break;
+
+            case 17:
+                if (Quest_clear_bit_ck0x273c80(79) == true) {
+                    rank += 1;
+                } else {
+                    stop_level0x2723f0(user_data, 17);
+                    result = 6;
+                }
+                break;
+
+            case 19:
+                if (Quest_clear_bit_ck0x273c80(97) == true) {
+                    rank += 1;
+                } else {
+                    stop_level0x2723f0(user_data, 19);
+                    result = 7;
+                }
+                break;
+
+            case 20:
+                if (Quest_clear_bit_ck0x273c80(107) == true) {
+                    rank += 1;
+                } else {
+                    stop_level0x2723f0(user_data, 20);
+                    result = 8;
+                }
+                break;
+
+            default:
+                rank += 1;
+                break;
+        }
+
+        if (result != 0) {
+            user_data->hunter_rank = Get_hunter_rank0x272320(&User_data0x3c6fc0);
+            return result;
+        }
+    }
+}
+
+s32 Hunter_point_add0x272760(s32 value) {
+    return Hunter_point_add_sub0x272410(&User_data0x3c6fc0, value);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_item_stack0x272770);
 

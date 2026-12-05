@@ -12,10 +12,10 @@ void ItemCopy_Pl2Ud0x272280(PLAYER_WORK* player);
 void ItemCopy_Ud2Pl0x2722a0(PLAYER_WORK* player);
 void Gold_add0x2722c0(s32 value);
 u8 Get_hunter_rank0x272320(USER_DATA* user_data);
-void Get_hunter_status0x272380(USER_DATA* user_data, u8* arg1, u32* arg2, u32* arg3);
-void stop_level0x2723f0(USER_DATA* user_data, s32 arg1);
+void Get_hunter_status0x272380(USER_DATA* user_data, u8* current_rank, u32* current_hrp, u32* hrp_next_rank);
+void stop_level0x2723f0(USER_DATA* user_data, s32 rank);
 s32 Hunter_point_add_sub0x272410(USER_DATA* user_data, s32 value);
-void Hunter_point_add0x272760(s32 value);
+s32 Hunter_point_add0x272760(s32 value);
 s16 Ud_item_stack0x272770(u16 item, s16 quantity);
 s16 Ud_item_num_ck0x272a00(u16 item);
 s16 Ud_item_num_ck20x272a60(u16 item);
@@ -37,7 +37,7 @@ s16 Ud_stock_item_num_ck30x272d00(u16 item);
 // Get_equip_value0x2733a0
 // Get_bowgun_atk0x273b50
 // Quest_clear_bit_set0x273c20
-// Quest_clear_bit_ck0x273c80
+s32 Quest_clear_bit_ck0x273c80(s32);
 // Warehouse_search_space0x273cd0
 // Warehouse_equip_stack0x273d20
 // Warehouse_equip_erase0x273d90
@@ -45,7 +45,7 @@ s16 Ud_stock_item_num_ck30x272d00(u16 item);
 // Warehouse_equip0x273f50
 // Warehouse_equip_out0x274010
 // equip_idx_ck0x2740b0
-// Set_equip_idx0x274120
+void Set_equip_idx0x274120(USER_DATA*);
 // Now_equip_ck0x274330
 // Warehouse_space_ck0x2743c0
 // Seisan_ok_ck0x2743e0
