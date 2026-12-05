@@ -3,21 +3,130 @@
 #include "main/option.h"
 #include "main/userdata.h"
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", return_mc_save0x271ea0);
+/* bss */
+extern USER_DATA User_data0x3c6fc0;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Load_userdata0x271fb0);
+/* extern */
+extern u8 COM_R_No_10x38a874;
+extern u8 network_work0x6b2a20[44]; // define struct
+extern OPTION_WORK option_w0x3f20e0;
+extern u8 Battle_type0x334ec0[124];
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Save_userdata0x271fe0);
+extern void all_reset0x162730(void);
+extern void Net_all_reset0x26c090(s32);
+extern void Lbc_set_prim0x5b7460(s32, s32, void*);
+extern void Disp_back0x1637b0(void);
+extern void fade_set0x10ef80(s32);
+extern void cnWrap_BgmStop0x5b2620(void);
+extern void McOperationSet0x2821d0(u8);
+extern u8 McCardOperation0x2860d0(void);
+extern u8 Fade_busy_ck0x10ed70(void);
+extern void lbc_text_lobby_trans0x5b78f0(void*);
+extern void memcpy0x19db70(void*, void*, u32);
+extern u8 Get_weapon_id0x154530(WEAPON_EQP*);
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Set_equip_data0x272010);
+s32 return_mc_save0x271ea0(void) {
+    s32 result = false;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Set_userdata0x2720e0);
+    switch (COM_R_No_10x38a874) {
+        case 0: // init
+            all_reset0x162730();
+            Net_all_reset0x26c090(0);
+            Lbc_set_prim0x5b7460(0, 0, Disp_back0x1637b0);
+            fade_set0x10ef80(2);
+            cnWrap_BgmStop0x5b2620();
+            McOperationSet0x2821d0(8);
+            COM_R_No_10x38a874 += 1;
+            break;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", ItemCopy_Pl2Ud0x272280);
+        case 1: // mc op
+            if (McCardOperation0x2860d0() != false) {
+                COM_R_No_10x38a874 += 1;
+                fade_set0x10ef80(1);
+            }
+            break;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", ItemCopy_Ud2Pl0x2722a0);
+        case 2: // fade
+            if (Fade_busy_ck0x10ed70() != true) {
+                COM_R_No_10x38a874 += 1;
+            }
+            break;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Gold_add0x2722c0);
+        case 3: // saved
+            result = true;
+            break;
+    }
+
+    lbc_text_lobby_trans0x5b78f0(&network_work0x6b2a20);
+
+    return result;
+}
+
+void Load_userdata0x271fb0(u8 slot) {
+    memcpy0x19db70(&User_data0x3c6fc0, &option_w0x3f20e0.saves[slot], sizeof(USER_DATA));
+}
+
+void Save_userdata0x271fe0(u8 slot) {
+    memcpy0x19db70(&option_w0x3f20e0.saves[slot], &User_data0x3c6fc0, sizeof(USER_DATA));
+}
+
+void Set_equip_data0x272010(PLAYER_WORK* player, USER_DATA* user_data) {
+    Set_equip_idx0x274120(user_data);
+
+    player->gender = user_data->gender;
+    player->face_type = user_data->face_type + 1;
+    player->hair_type = user_data->hair_type;
+    player->hair_color = user_data->hair_color;
+    player->voice_type = user_data->voice_type;
+
+    player->weapon_id = Get_weapon_id0x154530(&user_data->current_weapon);
+    player->weapon = user_data->current_weapon;
+    player->job = Battle_type0x334ec0[player->weapon_id];
+
+    player->armor_leg = user_data->current_leg;
+    player->armor_head = user_data->current_head;
+    player->armor_body = user_data->current_body;
+    player->armor_arm = user_data->current_arm;
+    player->armor_waist = user_data->current_waist;
+}
+
+void Set_userdata0x2720e0(PLAYER_WORK* player) {
+    USER_DATA* user_data = &User_data0x3c6fc0;
+    s16 i;
+
+    for (i = 0; i < 18; i++) {
+        player->hunter_name[i] = user_data->hunter_name[i];
+    }
+
+    for (i = 0; i < 20; i++) {
+        player->item_pouch[i].item = user_data->item_pouch[i].item;
+        player->item_pouch[i].quantity = user_data->item_pouch[i].quantity;
+    }
+
+    player->voice_type = user_data->voice_type;
+    player->weapon_id = Get_weapon_id0x154530(&user_data->current_weapon);
+    player->weapon = user_data->current_weapon;
+
+    Set_equip_data0x272010(player, user_data);
+}
+
+void ItemCopy_Pl2Ud0x272280(PLAYER_WORK* player) {
+    memcpy0x19db70(User_data0x3c6fc0.item_pouch, &player->item_pouch, 20 * sizeof(ITEM_SLOT));
+}
+
+void ItemCopy_Ud2Pl0x2722a0(PLAYER_WORK* player) {
+    memcpy0x19db70(&player->item_pouch, &User_data0x3c6fc0.item_pouch, 20 * sizeof(ITEM_SLOT));
+}
+
+void Gold_add0x2722c0(s32 value) {
+    User_data0x3c6fc0.gold += value;
+    if (User_data0x3c6fc0.gold > 9999999) {
+        User_data0x3c6fc0.gold = 9999999;
+    }
+    if (User_data0x3c6fc0.gold < 0) {
+        User_data0x3c6fc0.gold = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/userdata", Get_hunter_rank0x272320);
 
