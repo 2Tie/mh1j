@@ -62,7 +62,7 @@ segments:
     - [0x214b0, asm, main/yure]
     - [0x21cf0, asm, main/model]
     - [0x251e0, c, main/scheduler]
-    - [0x254c0, asm, main/motion]
+    - [0x254c0, c, main/motion]
     - [0x26940, c, main/option]
     - [0x275c0, asm, main/cockpit]
     - [0x34bc0, asm, main/player]

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.4816374132712085,
-    "total_code": "4256372",
-    "matched_code": "63064",
-    "matched_code_percent": 1.4816374132712085,
+    "fuzzy_match_percent": 1.4857416726575605,
+    "total_code": "4256460",
+    "matched_code": "63240",
+    "matched_code_percent": 1.4857416726575605,
     "total_data": "1978782",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 16080,
-    "matched_functions": 311,
-    "matched_functions_percent": 1.93407960199005,
+    "matched_functions": 313,
+    "matched_functions_percent": 1.9465174129353235,
     "total_units": 172
   },
   "units": [
@@ -3319,39 +3319,39 @@
       }
     },
     {
-      "name": "motion.s",
+      "name": "motion.c",
       "measures": {
-        "fuzzy_match_percent": 0.0,
-        "total_code": "5160",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "fuzzy_match_percent": 3.353658536585366,
+        "total_code": "5248",
+        "matched_code": "176",
+        "matched_code_percent": 3.353658536585366,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 0,
         "total_functions": 18,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 11.11111111111111,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5160",
-          "fuzzy_match_percent": 0.0,
+          "size": "5248",
+          "fuzzy_match_percent": 3.353658536585366,
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "create_plcom_motion0x125340",
-          "size": "292",
+          "size": "304",
           "fuzzy_match_percent": 0,
           "address": 0,
           "metadata": {}
         },
         {
           "name": "create_pl_motion0x125470",
-          "size": "332",
+          "size": "336",
           "fuzzy_match_percent": 0,
           "address": 304,
           "metadata": {}
@@ -3366,20 +3366,20 @@
         {
           "name": "aan_ofs_calc0x125730",
           "size": "160",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1008,
           "metadata": {}
         },
         {
           "name": "aan_ctr_get0x1257d0",
           "size": "16",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1168,
           "metadata": {}
         },
         {
           "name": "calc_ofs_velocity0x1257e0",
-          "size": "60",
+          "size": "64",
           "fuzzy_match_percent": 0,
           "address": 1184,
           "metadata": {}
@@ -3393,7 +3393,7 @@
         },
         {
           "name": "pl_velocity_sub0x125860",
-          "size": "180",
+          "size": "192",
           "fuzzy_match_percent": 0,
           "address": 1312,
           "metadata": {}
@@ -3407,21 +3407,21 @@
         },
         {
           "name": "frame_init_b0x125cb0",
-          "size": "600",
+          "size": "608",
           "fuzzy_match_percent": 0,
           "address": 2416,
           "metadata": {}
         },
         {
           "name": "frame_move0x125f10",
-          "size": "1244",
+          "size": "1248",
           "fuzzy_match_percent": 0,
           "address": 3024,
           "metadata": {}
         },
         {
           "name": "frame_check0x1263f0",
-          "size": "200",
+          "size": "208",
           "fuzzy_match_percent": 0,
           "address": 4272,
           "metadata": {}
@@ -3435,35 +3435,35 @@
         },
         {
           "name": "frame_check20x126500",
-          "size": "72",
+          "size": "80",
           "fuzzy_match_percent": 0,
           "address": 4544,
           "metadata": {}
         },
         {
           "name": "em_frame_check20x126550",
-          "size": "8",
+          "size": "16",
           "fuzzy_match_percent": 0,
           "address": 4624,
           "metadata": {}
         },
         {
           "name": "frame_check30x126560",
-          "size": "104",
+          "size": "112",
           "fuzzy_match_percent": 0,
           "address": 4640,
           "metadata": {}
         },
         {
           "name": "em_frame_check30x1265d0",
-          "size": "8",
+          "size": "16",
           "fuzzy_match_percent": 0,
           "address": 4752,
           "metadata": {}
         },
         {
           "name": "move0x1265e0",
-          "size": "476",
+          "size": "480",
           "fuzzy_match_percent": 0,
           "address": 4768,
           "metadata": {}
@@ -3471,7 +3471,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/motion.s",
+        "source_path": "src/main/motion.c",
         "progress_categories": [
           "main"
         ]
@@ -118962,16 +118962,16 @@
       "id": "main",
       "name": "main",
       "measures": {
-        "fuzzy_match_percent": 3.8739194747627637,
-        "total_code": "1627912",
-        "matched_code": "63064",
-        "matched_code_percent": 3.8739194747627637,
+        "fuzzy_match_percent": 3.8845208845208847,
+        "total_code": "1628000",
+        "matched_code": "63240",
+        "matched_code_percent": 3.8845208845208847,
         "total_data": "1014046",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 6997,
-        "matched_functions": 311,
-        "matched_functions_percent": 4.444762040874661,
+        "matched_functions": 313,
+        "matched_functions_percent": 4.4733457195941115,
         "total_units": 160
       }
     },
