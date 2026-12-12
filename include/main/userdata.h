@@ -16,7 +16,7 @@ void Get_hunter_status0x272380(USER_DATA* user_data, u8* current_rank, u32* curr
 void stop_level0x2723f0(USER_DATA* user_data, s32 rank);
 s32 Hunter_point_add_sub0x272410(USER_DATA* user_data, s32 value);
 s32 Hunter_point_add0x272760(s32 value);
-s16 Ud_item_stack0x272770(u16 item, s16 quantity);
+u16 Ud_item_stack0x272770(u16 item, s16 quantity);
 s16 Ud_item_num_ck0x272a00(u16 item);
 s16 Ud_item_num_ck20x272a60(u16 item);
 s16 Ud_item_num_ck30x272b10(u16 item);
@@ -24,12 +24,12 @@ s32 Ud_item_search_space0x272bf0(void);
 s32 Ud_item_erase0x272c40(s16 item_index);
 s16 Ud_stock_item_num_ck0x272ca0(u16 item);
 s16 Ud_stock_item_num_ck30x272d00(u16 item);
-// Ud_u_item_stack0x272d60
-// Event_flag_set0x272ec0
-// Event_flag_clear0x272f00
-// Event_flag_ck0x272f50
-// Omake_flag_set0x272f90
-// Omake_flag_ck0x272fc0
+u16 Ud_u_item_stack0x272d60(u16 item, u16 quantity);
+void Event_flag_set0x272ec0(s32 flag_id);
+void Event_flag_clear0x272f00(s32 flag_id);
+s32 Event_flag_ck0x272f50(s32 flag_id);
+void Omake_flag_set0x272f90(s32 flag_id);
+s32 Omake_flag_ck0x272fc0(s32 flag_id);
 // Set_mini_data_to_pl0x272fe0
 // Get_pl_id0x2730a0
 // Copy_user_id0x273130

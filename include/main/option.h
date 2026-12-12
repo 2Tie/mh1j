@@ -98,7 +98,7 @@ typedef struct {
     /* 0x010 */ USER_DATA saves[3];
     /* 0xD90 */ u8 unk_D90[0x20];
     /* 0xDB0 */ REIBUN reibun;
-    /* 0xFCC */ u16 gallery_flags; // omake
+    /* 0xFCC */ s16 gallery_flags; // omake
     /* 0xFCE */ u8 unk_FCE;
     /* 0xFCF */ u8 unk_FCF[0x231];
 } OPTION_WORK; // size: 0x1200 (4608)

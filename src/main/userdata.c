@@ -14,6 +14,9 @@ extern u8 COM_R_No_10x38a874;
 extern u8 network_work0x6b2a20[44]; // define struct
 extern OPTION_WORK option_w0x3f20e0;
 extern u8 Battle_type0x334ec0[124];
+extern ITEM_DATA Item_data0x3396d0[327];
+extern GAME_WORK game_w0x3f33f0;
+extern PLAYER_WORK player_work0x3e4bf0[8];
 
 extern void all_reset0x162730(void);
 extern void Net_all_reset0x26c090(s32);
@@ -28,6 +31,7 @@ extern void lbc_text_lobby_trans0x5b78f0(void*);
 extern void memcpy0x19db70(void*, void*, u32);
 extern u8 Get_weapon_id0x154530(WEAPON_EQP*);
 extern f32 flAbs0x173540(f32);
+extern u16 Share_item_stack0x2289d0(PLAYER_WORK*, u16, s16);
 
 s32 return_mc_save0x271ea0(void) {
     s32 result = false;
@@ -271,33 +275,205 @@ s32 Hunter_point_add0x272760(s32 value) {
     return Hunter_point_add_sub0x272410(&User_data0x3c6fc0, value);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_item_stack0x272770);
+u16 Ud_item_stack0x272770(u16 item, s16 quantity) {
+    u16 result;
+    s16 max_stack;
+    s16 i;
+    USER_DATA* user_data = &User_data0x3c6fc0;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_item_num_ck0x272a00);
+    if (Item_data0x3396d0[item].type == 5) {
+        return Share_item_stack0x2289d0(&player_work0x3e4bf0[game_w0x3f33f0.my_player_number], item, quantity);
+    }
+
+    if (Item_data0x3396d0[item].max_stack == 0xFF) {
+        quantity = 0xFF;
+    }
+
+    if (Ud_item_num_ck0x272a00(item) == 0) {
+        result = 5;
+        for (i = 0; i < 20; i++) {
+            if (user_data->item_pouch[i].item == 0 && quantity > 0) {
+                max_stack = Item_data0x3396d0[item].max_stack;
+                user_data->item_pouch[i].item = item;
+                if (max_stack < quantity) {
+                    quantity = max_stack;
+                }
+                user_data->item_pouch[i].quantity = quantity;
+                result = 0;
+                break;
+            }
+        }
+    } else {
+        for (i = 0; i < 20; i++) {
+            if (user_data->item_pouch[i].item == item) {
+                max_stack = Item_data0x3396d0[item].max_stack;
+                if (quantity > 0 && (user_data->item_pouch[i].quantity < max_stack) == false) {
+                    user_data->item_pouch[i].quantity = max_stack;
+                    result = 3;
+                } else if (quantity < 0 && Item_data0x3396d0[item].max_stack == 0xFF) {
+                    result = 1;
+                } else {
+                    user_data->item_pouch[i].quantity += quantity;
+                    if (user_data->item_pouch[i].quantity <= 0) {
+                        Ud_item_erase0x272c40(i);
+                        result = 4;
+                        user_data->item_pouch[i].item = 0;
+                        user_data->item_pouch[i].quantity = 0;
+                    } else if (max_stack < user_data->item_pouch[i].quantity) {
+                        user_data->item_pouch[i].quantity = max_stack;
+                        result = 2;
+                    } else {
+                        result = 1;
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    return result;
+}
+
+s16 Ud_item_num_ck0x272a00(u16 item) {
+    s16 i;
+    USER_DATA* user_data = &User_data0x3c6fc0;
+
+    for (i = 0; i < 20; i++) {
+        if (user_data->item_pouch[i].item == item) {
+            return user_data->item_pouch[i].quantity;
+        }
+    }
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_item_num_ck20x272a60);
 
 INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_item_num_ck30x272b10);
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_item_search_space0x272bf0);
+s32 Ud_item_search_space0x272bf0(void) {
+    s16 i;
+    USER_DATA* user_data = &User_data0x3c6fc0;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_item_erase0x272c40);
+    for (i = 0; i < 20; i++) {
+        if (user_data->item_pouch[i].item == 0) {
+            return 1;
+        }
+    }
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_stock_item_num_ck0x272ca0);
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_stock_item_num_ck30x272d00);
+s32 Ud_item_erase0x272c40(s16 item_index) {
+    USER_DATA* user_data = &User_data0x3c6fc0;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Ud_u_item_stack0x272d60);
+    if (item_index >= 20) {
+        return 2;
+    }
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Event_flag_set0x272ec0);
+    user_data->item_pouch[item_index].quantity = 0;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Event_flag_clear0x272f00);
+    if (user_data->item_pouch[item_index].item == 0) {
+        return 0;
+    }
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Event_flag_ck0x272f50);
+    user_data->item_pouch[item_index].item = 0;
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Omake_flag_set0x272f90);
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main/userdata", Omake_flag_ck0x272fc0);
+s16 Ud_stock_item_num_ck0x272ca0(u16 item) {
+    s16 i;
+    USER_DATA* user_data = &User_data0x3c6fc0;
+
+    for (i = 0; i < 100; i++) {
+        if (user_data->item_box[i].item == item) {
+            return user_data->item_box[i].quantity;
+        }
+    }
+
+    return 0;
+}
+
+s16 Ud_stock_item_num_ck30x272d00(u16 item) {
+    s16 i;
+    USER_DATA* user_data = &User_data0x3c6fc0;
+    s16 total = 0;
+
+    for (i = 0; i < 100; i++) {
+        if (user_data->item_box[i].item == item) {
+            total += user_data->item_box[i].quantity;
+        }
+    }
+
+    return total;
+}
+
+u16 Ud_u_item_stack0x272d60(u16 item, u16 quantity) {
+    USER_DATA* user_data = &User_data0x3c6fc0;
+    ITEM_SLOT* box;
+    s32 i;
+    u32 max_stack;
+    u32 free_space;
+
+    if (Item_data0x3396d0[item].type == 5) {
+        return Share_item_stack0x2289d0(&player_work0x3e4bf0[game_w0x3f33f0.my_player_number], item, quantity);
+    }
+
+    max_stack = Item_data0x3396d0[item].max_stack;
+
+    if (max_stack < quantity) {
+        quantity = max_stack;
+    }
+
+    if (max_stack != 0xFF) {
+        box = user_data->item_box;
+        for (i = 100; i != 0; i--, box++) {
+            if (box->item == item) {
+                free_space = max_stack - box->quantity;
+                if (box->quantity < max_stack) {
+                    if (free_space >= quantity) {
+                        box->quantity += quantity;
+                        return 0;
+                    }
+                    box->quantity = max_stack;
+                    quantity -= free_space;
+                }
+            }
+        }
+    }
+
+    box = user_data->item_box;
+    for (i = 100; i != 0; i--, box++) {
+        if (box->item == 0) {
+            box->item = item;
+            box->quantity = quantity;
+            return 0;
+        }
+    }
+
+    return quantity;
+}
+
+void Event_flag_set0x272ec0(s32 flag_id) {
+    User_data0x3c6fc0.event_flags[flag_id / 16] |= (1 << (flag_id & 0xF));
+}
+
+void Event_flag_clear0x272f00(s32 flag_id) {
+    User_data0x3c6fc0.event_flags[flag_id / 16] &= ~(1 << (flag_id & 0xF));
+}
+
+s32 Event_flag_ck0x272f50(s32 flag_id) {
+    return (User_data0x3c6fc0.event_flags[flag_id / 16] & (1 << (flag_id & 0xF))) != 0;
+}
+
+void Omake_flag_set0x272f90(s32 flag_id) {
+    option_w0x3f20e0.gallery_flags |= (1 << flag_id);
+}
+
+s32 Omake_flag_ck0x272fc0(s32 flag_id) {
+    return (option_w0x3f20e0.gallery_flags & (1 << flag_id)) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/userdata", Set_mini_data_to_pl0x272fe0);
 
