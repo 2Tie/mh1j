@@ -43,6 +43,10 @@ typedef struct {
 } PSW; // Size: 0x22
 
 typedef enum {
+	PF_NO_ANIM_MOVE = 0x20000
+} PLAYER_FLAGS;
+
+typedef enum {
 	SW_NONE = 0x0000,
 	SW_R3 = 0x0001,
 	SW_L3 = 0x0002,
@@ -342,6 +346,21 @@ typedef struct {
     /* 0x11 */ u8 unk_11[0x44 - 0x11];
 } DEMO_WORK; // size: 0x44 (68)
 
+typedef struct {
+	/* 0x00 */ u8 unk_0[0x10];
+	/* 0x10 */ s32 unk_10; //pointer to material data? 0x4C each
+	/* 0x14 */ u8 unk_14[0x24 - 0x14];
+	/* 0x24 */ s32 unk_24; //bones ptr? each 400 bytes each? 0x200 - 0x208 are floats?
+	/* 0x28 */ u8 unk_28[0x2C - 0x28];
+	/* 0x2C */ s32 clay_count;
+	/* 0x30 */ s32* clay_ptr; //pointer to clay? 0x23 ints each?
+	/* 0x34 */ u8 unk_34[0x44 - 0x34];
+	/* 0x44 */ s32 unk_44; //pointer to something, with something at 0xd0?
+	/* 0x48 */ u8 unk_48[0x54 - 0x48];
+	/* 0x54 */ s32 unk_54; //pointer to something, with something at 0xd0. same type as 44?
+	/* 0x58 */ u8 unk_58[0x80 - 0x58];
+} MODEL_WORK; // size: 0x80
+
 // Have to add this typedef otherwise compiler complains
 // from the recursive typing in PART_WORK
 typedef struct PART_WORK PART_WORK;
@@ -372,6 +391,15 @@ typedef struct {
 } ENTITY; //monster and player have this as the base, not sure how large yet
 
 typedef struct {
+	/* 0x00 */ f32 frame_now;
+	/* 0x04 */ f32 frame_delta;
+	/* 0x08 */ f32 frame_loop;
+	/* 0x0C */ f32 frame_end;
+	/* 0x10 */ s32 loops;
+	/* 0x14 */ u8 unk_14[0x50 - 0x14];
+} ANIM_LAYER; //size: 0x50
+
+typedef struct {
     /* 0x000 */ u8 unk_0[0x2];
     /* 0x002 */ JOBS job;
     /* 0x003 */ u8 unk_3[0x9];
@@ -385,13 +413,13 @@ typedef struct {
     /* 0x015 */ u8 unk_15;
     /* 0x016 */ u8 unk_16[0x4A];
     /* 0x060 */ MATRIX matrix;
-    /* 0x0A0 */ u8 unk_A0[0x4];
-    /* 0x0A4 */ s32 angle;
-    /* 0x0A8 */ u8 unk_A8[0x4];
+    /* 0x0A0 */ s32 orient[3]; //three s32 angles
     /* 0x0AC */ f32 pos[3];
-    /* 0x0B8 */ u8 unk_B8[0x58];
+    /* 0x0B8 */ f32 scale[3];
+	/* 0x0C4 */ u8 unk_C4[0x110 - 0xC4];
     /* 0x110 */ PART_WORK* part_ptrs[32];
-    /* 0x190 */ u8 unk_190[0x14C];
+    /* 0x190 */ u8 unk_190[0xC];
+	/* 0x19C */ ANIM_LAYER anim_layers[4];
     /* 0x2DC */ u16 unk_2DC;
     /* 0x2DE */ u8 unk_2DE[0x352 - 0x2DE];
 	/* 0x352 */ u8 armor_leg;
@@ -426,7 +454,9 @@ typedef struct {
 	/* 0x388 */ u8 unk_388;
     /* 0x389 */ u8 unk_389[0x1F];
     /* 0x3A8 */ s32 unk_3A8;
-    /* 0x3AC */ u8 unk_3AC[0x1C2];
+    /* 0x3AC */ u8 unk_3AC[0x50C - 0x3AC];
+	/* 0x50C */ MODEL_WORK* mdlw;
+	/* 0x510 */ u8 unk_510[0x56E - 0x510];
     /* 0x56E */ u8 unk_56E;
     /* 0x56F */ u8 unk_56F[0x95];
     /* 0x604 */ u8 unk_604;

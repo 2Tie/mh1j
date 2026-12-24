@@ -2,15 +2,22 @@
 #include "structs.h"
 #include "main/motion.h"
 
-AAN* aan_ofs_calc0x125730(AAN_CTR*, s32);
-s32 aan_ctr_get0x1257d0(AAN_CTR*, s32);
+extern AAN* aan_ofs_calc0x125730(AAN_CTR*, s32);
+extern s32 aan_ctr_get0x1257d0(AAN_CTR*, s32);
 
-s32* flCreateMotionSetHandle0x173b00(MOTION_SET*);
-void flGetFrame0x16f790(FMS_FRAME*);
-void flReleaseFrame0x16f7b0(FMS_FRAME*);
-s32 plCreateMotionSetFromAAN0x18f370(MOTION_SET* set, u8* base, AAN* aan);
-u8 Em_max_parts_get0x10b770(s32);
+extern s32* flCreateMotionSetHandle0x173b00(MOTION_SET*);
+extern void flGetFrame0x16f790(FMS_FRAME*);
+extern void flReleaseFrame0x16f7b0(FMS_FRAME*);
+extern s32 plCreateMotionSetFromAAN0x18f370(MOTION_SET* set, u8* base, AAN* aan);
+extern u8 Em_max_parts_get0x10b770(s32);
 
+extern void cpApplyMatrix0x120370(MATRIX, s32, f32*);
+extern void cpRotMatrix0x1202c0(s32[], MATRIX);
+extern void flmatMakeScale0x171d50(MATRIX, f32, f32, f32);
+extern void flmatMul0x172a30(MATRIX, MATRIX, MATRIX);
+extern s32 pl_flag_ck0x14ef60(PLAYER_WORK*, u32);
+
+//bss
 extern s32 com_mot_han_ofs0x3ccf70[];
 extern s32 pl_mot_han_ofs0x3cce70[];
 extern s32 em_mot_han_ofs0x3ccdf0[];
@@ -165,9 +172,27 @@ s32 aan_ctr_get0x1257d0(AAN_CTR* ctr, s32 which) {
 
 INCLUDE_ASM("asm/nonmatchings/main/motion", calc_ofs_velocity0x1257e0);
 
-INCLUDE_ASM("asm/nonmatchings/main/motion", calc_velocity0x125820);
+void calc_velocity0x125820(f32 result[], f32 vec1[], f32 scale1, f32 vec2[], f32 scale2) {
+    result[0] = vec1[0] * scale1 + vec2[0] * scale2;
+    result[1] = vec1[1] * scale1 + vec2[1] * scale2;
+    result[2] = vec1[2] * scale1 + vec2[2] * scale2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main/motion", pl_velocity_sub0x125860);
+void pl_velocity_sub0x125860(PLAYER_WORK* player, s32 distance) {
+    f32 offset_vec[3];
+    MATRIX offset_mat;
+    MATRIX scale_mat;
+
+    cpRotMatrix0x1202c0(player->orient, offset_mat);
+    flmatMakeScale0x171d50(scale_mat, player->scale[0], player->scale[1], player->scale[2]);
+    flmatMul0x172a30(offset_mat, offset_mat, scale_mat);
+    cpApplyMatrix0x120370(offset_mat, distance, offset_vec);
+    if (pl_flag_ck0x14ef60(player, PF_NO_ANIM_MOVE) == 0) {
+        player->pos[0] = player->pos[0] + offset_vec[0];
+        player->pos[1] = player->pos[1] + offset_vec[1];
+        player->pos[2] = player->pos[2] + offset_vec[2];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/motion", frame_init0x125920);
 
