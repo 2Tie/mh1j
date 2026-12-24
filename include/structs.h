@@ -322,8 +322,21 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ u16 item;
-    /* 0x02 */ u16 quantity;
+    /* 0x02 */ s16 quantity;
 } ITEM_SLOT; // Size:0x04
+
+typedef struct {
+    u8 unk_0;
+    u8 unk_1;
+    u16 id;
+    u16 unk_4;
+} EQUIPMENT;
+
+typedef struct {
+    u16 class;
+    u16 id;
+    u16 upgrade;
+} WEAPON_EQP;
 
 typedef enum {
     INIT,
@@ -406,7 +419,7 @@ typedef struct {
     /* 0x00C */ u16 player_num;
     /* 0x00E */ u8 unk_E[0x02];
 	/* 0x010 */ u8 is_monster;
-	/* 0x011 */ u8 unk_11[1];
+	/* 0x011 */ u8 gender;
 	/* 0x012 */ u8 unk_12;
 	/* 0x013 */ u8 unk_13;
     /* 0x014 */ u8 unk_14;
@@ -421,17 +434,19 @@ typedef struct {
     /* 0x190 */ u8 unk_190[0xC];
 	/* 0x19C */ ANIM_LAYER anim_layers[4];
     /* 0x2DC */ u16 unk_2DC;
-    /* 0x2DE */ u8 unk_2DE[0x352 - 0x2DE];
+    /* 0x2DE */ u8 unk_2DE[0x34C - 0x2DE];
+    /* 0x34C */ u8 weapon_id;
+    /* 0x34D */ u8 unk_34D;
+    /* 0x34E */ u8 hair_type;
+    /* 0x34F */ u8 unk_34F[0x352 - 0x34F];
 	/* 0x352 */ u8 armor_leg;
-	/* 0x353 */ u8 unk_353;
+	/* 0x353 */ u8 face_type;
 	/* 0x354 */ u8 armor_head;
 	/* 0x355 */ u8 armor_body;
 	/* 0x356 */ u8 armor_arm;
 	/* 0x357 */ u8 armor_waist;
-	/* 0x358 */ u8 unk_358[0x35F - 0x358];
-	/* 0x35F */ u8 weapon_discipline;
-	/* 0x360 */ u16 current_weapon_ID;
-	/* 0x362 */ u8 unk_362[0x364 - 0x362];
+	/* 0x358 */ u8 unk_358[0x35E - 0x358];
+    /* 0x35E */ WEAPON_EQP weapon;
 	// controller inputs
 	/* 0x364 */ SW_BUTTONS sw_now;
 	/* 0x366 */ SW_BUTTONS sw_last;
@@ -458,22 +473,28 @@ typedef struct {
 	/* 0x50C */ MODEL_WORK* mdlw;
 	/* 0x510 */ u8 unk_510[0x56E - 0x510];
     /* 0x56E */ u8 unk_56E;
-    /* 0x56F */ u8 unk_56F[0x95];
+    /* 0x56F */ u8 unk_56F[0x5FC - 0x56F];
+    /* 0x5FC */ u32 hair_color;
+    /* 0x600 */ u8 unk_600[0x4];
     /* 0x604 */ u8 unk_604;
     /* 0x605 */ u8 unk_605[0x10F];
     /* 0x714 */ u8 unk_714;
     /* 0x715 */ u8 unk_715[0x4E];
     /* 0x763 */ u8 sight_timer;
     /* 0x764 */ u8 unk_764;
-    /* 0x765 */ u8 unk_765[0x113];
+    /* 0x765 */ u8 unk_765[0x828 - 0x765];
+    /* 0x828 */ ITEM_SLOT item_pouch[20];
     /* 0x878 */ void* unk_878_ptr;
     /* 0x87C */ u8 unk_87C[0x46];
     /* 0x8C2 */ u8 unk_8C2;
     /* 0x8C3 */ u8 unk_8C3[0x3];
     /* 0x8C6 */ u8 ojiisan_timer;
-    /* 0x8C7 */ u8 unk_8C7[1];
+    /* 0x8C7 */ u8 unk_8C7;
 	/* 0x8C8 */ u8 unk_8C8;
-	/* 0x8C9 */ u8 unk_8C9[0x25];
+    /* 0x8C9 */ u8 unk_8C9[0x8D3 - 0x8C9];
+    /* 0x8D3 */ u8 voice_type;
+    /* 0x8D4 */ char hunter_name[18];
+    /* 0x8E6 */ u8 unk_8E6[0x8EE - 0x8E6];
     /* 0x8EE */ s16 unk_8EE;
     /* 0x8F0 */ u8 unk_8F0[0x110];
 } PLAYER_WORK; // size: 0xA00
