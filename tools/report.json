@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.5147898521578635,
-    "total_code": "4256432",
-    "matched_code": "64476",
-    "matched_code_percent": 1.5147898521578635,
+    "fuzzy_match_percent": 1.6063479593629864,
+    "total_code": "4256612",
+    "matched_code": "68376",
+    "matched_code_percent": 1.6063479593629864,
     "total_data": "1978782",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 16080,
-    "matched_functions": 318,
-    "matched_functions_percent": 1.9776119402985075,
+    "matched_functions": 343,
+    "matched_functions_percent": 2.133084577114428,
     "total_units": 172
   },
   "units": [
@@ -50576,25 +50576,25 @@
       }
     },
     {
-      "name": "userdata.s",
+      "name": "userdata.c",
       "measures": {
-        "fuzzy_match_percent": 0.0,
-        "total_code": "11848",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "fuzzy_match_percent": 32.42434319920186,
+        "total_code": "12028",
+        "matched_code": "3900",
+        "matched_code_percent": 32.42434319920186,
         "total_data": "11104",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 58,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
+        "matched_functions": 25,
+        "matched_functions_percent": 43.103448275862064,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "11848",
-          "fuzzy_match_percent": 0.0,
+          "size": "12028",
+          "fuzzy_match_percent": 32.42434319920186,
           "metadata": {}
         },
         {
@@ -50612,105 +50612,105 @@
         {
           "name": "return_mc_save0x271ea0",
           "size": "272",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 0,
           "metadata": {}
         },
         {
           "name": "Load_userdata0x271fb0",
           "size": "48",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 272,
           "metadata": {}
         },
         {
           "name": "Save_userdata0x271fe0",
           "size": "48",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 320,
           "metadata": {}
         },
         {
           "name": "Set_equip_data0x272010",
           "size": "196",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 368,
           "metadata": {}
         },
         {
           "name": "Set_userdata0x2720e0",
           "size": "416",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 576,
           "metadata": {}
         },
         {
           "name": "ItemCopy_Pl2Ud0x272280",
           "size": "20",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 992,
           "metadata": {}
         },
         {
           "name": "ItemCopy_Ud2Pl0x2722a0",
           "size": "20",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1024,
           "metadata": {}
         },
         {
           "name": "Gold_add0x2722c0",
           "size": "96",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1056,
           "metadata": {}
         },
         {
           "name": "Get_hunter_rank0x272320",
           "size": "96",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1152,
           "metadata": {}
         },
         {
           "name": "Get_hunter_status0x272380",
           "size": "104",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1248,
           "metadata": {}
         },
         {
           "name": "stop_level0x2723f0",
           "size": "32",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1360,
           "metadata": {}
         },
         {
           "name": "Hunter_point_add_sub0x272410",
           "size": "840",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 1392,
           "metadata": {}
         },
         {
           "name": "Hunter_point_add0x272760",
           "size": "16",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2240,
           "metadata": {}
         },
         {
           "name": "Ud_item_stack0x272770",
           "size": "648",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2256,
           "metadata": {}
         },
         {
           "name": "Ud_item_num_ck0x272a00",
           "size": "96",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 2912,
           "metadata": {}
         },
@@ -50731,90 +50731,90 @@
         {
           "name": "Ud_item_search_space0x272bf0",
           "size": "80",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3408,
           "metadata": {}
         },
         {
           "name": "Ud_item_erase0x272c40",
           "size": "88",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3488,
           "metadata": {}
         },
         {
           "name": "Ud_stock_item_num_ck0x272ca0",
           "size": "96",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3584,
           "metadata": {}
         },
         {
           "name": "Ud_stock_item_num_ck30x272d00",
           "size": "88",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3680,
           "metadata": {}
         },
         {
           "name": "Ud_u_item_stack0x272d60",
           "size": "340",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 3776,
           "metadata": {}
         },
         {
           "name": "Event_flag_set0x272ec0",
           "size": "64",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 4128,
           "metadata": {}
         },
         {
           "name": "Event_flag_clear0x272f00",
           "size": "68",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 4192,
           "metadata": {}
         },
         {
           "name": "Event_flag_ck0x272f50",
           "size": "60",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 4272,
           "metadata": {}
         },
         {
           "name": "Omake_flag_set0x272f90",
           "size": "40",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 4336,
           "metadata": {}
         },
         {
           "name": "Omake_flag_ck0x272fc0",
           "size": "28",
-          "fuzzy_match_percent": 0,
+          "fuzzy_match_percent": 100,
           "address": 4384,
           "metadata": {}
         },
         {
           "name": "Set_mini_data_to_pl0x272fe0",
-          "size": "188",
+          "size": "192",
           "fuzzy_match_percent": 0,
           "address": 4416,
           "metadata": {}
         },
         {
           "name": "Get_pl_id0x2730a0",
-          "size": "136",
+          "size": "144",
           "fuzzy_match_percent": 0,
           "address": 4608,
           "metadata": {}
         },
         {
           "name": "Copy_user_id0x273130",
-          "size": "120",
+          "size": "128",
           "fuzzy_match_percent": 0,
           "address": 4752,
           "metadata": {}
@@ -50835,21 +50835,21 @@
         },
         {
           "name": "Get_bowgun_atk0x273b50",
-          "size": "200",
+          "size": "208",
           "fuzzy_match_percent": 0,
           "address": 7344,
           "metadata": {}
         },
         {
           "name": "Quest_clear_bit_set0x273c20",
-          "size": "84",
+          "size": "96",
           "fuzzy_match_percent": 0,
           "address": 7552,
           "metadata": {}
         },
         {
           "name": "Quest_clear_bit_ck0x273c80",
-          "size": "76",
+          "size": "80",
           "fuzzy_match_percent": 0,
           "address": 7648,
           "metadata": {}
@@ -50870,42 +50870,42 @@
         },
         {
           "name": "Warehouse_equip_erase0x273d90",
-          "size": "108",
+          "size": "112",
           "fuzzy_match_percent": 0,
           "address": 7920,
           "metadata": {}
         },
         {
           "name": "Equip_idx_renew0x273e00",
-          "size": "328",
+          "size": "336",
           "fuzzy_match_percent": 0,
           "address": 8032,
           "metadata": {}
         },
         {
           "name": "Warehouse_equip0x273f50",
-          "size": "184",
+          "size": "192",
           "fuzzy_match_percent": 0,
           "address": 8368,
           "metadata": {}
         },
         {
           "name": "Warehouse_equip_out0x274010",
-          "size": "152",
+          "size": "160",
           "fuzzy_match_percent": 0,
           "address": 8560,
           "metadata": {}
         },
         {
           "name": "equip_idx_ck0x2740b0",
-          "size": "104",
+          "size": "112",
           "fuzzy_match_percent": 0,
           "address": 8720,
           "metadata": {}
         },
         {
           "name": "Set_equip_idx0x274120",
-          "size": "524",
+          "size": "528",
           "fuzzy_match_percent": 0,
           "address": 8832,
           "metadata": {}
@@ -50926,56 +50926,56 @@
         },
         {
           "name": "Seisan_ok_ck0x2743e0",
-          "size": "628",
+          "size": "640",
           "fuzzy_match_percent": 0,
           "address": 9536,
           "metadata": {}
         },
         {
           "name": "gun_check0x274660",
-          "size": "40",
+          "size": "48",
           "fuzzy_match_percent": 0,
           "address": 10176,
           "metadata": {}
         },
         {
           "name": "Gun_level_up0x274690",
-          "size": "116",
+          "size": "128",
           "fuzzy_match_percent": 0,
           "address": 10224,
           "metadata": {}
         },
         {
           "name": "Get_Gun_level0x274710",
-          "size": "72",
+          "size": "80",
           "fuzzy_match_percent": 0,
           "address": 10352,
           "metadata": {}
         },
         {
           "name": "Gun_option_ck0x274760",
-          "size": "84",
+          "size": "96",
           "fuzzy_match_percent": 0,
           "address": 10432,
           "metadata": {}
         },
         {
           "name": "Gun_barrel_set0x2747c0",
-          "size": "140",
+          "size": "144",
           "fuzzy_match_percent": 0,
           "address": 10528,
           "metadata": {}
         },
         {
           "name": "Gun_Silencer_set0x274850",
-          "size": "140",
+          "size": "144",
           "fuzzy_match_percent": 0,
           "address": 10672,
           "metadata": {}
         },
         {
           "name": "Gun_Scope_set0x2748e0",
-          "size": "124",
+          "size": "128",
           "fuzzy_match_percent": 0,
           "address": 10816,
           "metadata": {}
@@ -50989,21 +50989,21 @@
         },
         {
           "name": "Get_equip_bit0x274af0",
-          "size": "264",
+          "size": "272",
           "fuzzy_match_percent": 0,
           "address": 11344,
           "metadata": {}
         },
         {
           "name": "wyvern_kill_cnt_up0x274c00",
-          "size": "132",
+          "size": "144",
           "fuzzy_match_percent": 0,
           "address": 11616,
           "metadata": {}
         },
         {
           "name": "Gunner_wasure_ck0x274c90",
-          "size": "196",
+          "size": "208",
           "fuzzy_match_percent": 0,
           "address": 11760,
           "metadata": {}
@@ -51018,7 +51018,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/userdata.s",
+        "source_path": "src/main/userdata.c",
         "progress_categories": [
           "main"
         ]
@@ -118962,16 +118962,16 @@
       "id": "main",
       "name": "main",
       "measures": {
-        "fuzzy_match_percent": 3.960510377328357,
-        "total_code": "1627972",
-        "matched_code": "64476",
-        "matched_code_percent": 3.960510377328357,
+        "fuzzy_match_percent": 4.199607899016799,
+        "total_code": "1628152",
+        "matched_code": "68376",
+        "matched_code_percent": 4.199607899016799,
         "total_data": "1014046",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 6997,
-        "matched_functions": 318,
-        "matched_functions_percent": 4.5448049163927395,
+        "matched_functions": 343,
+        "matched_functions_percent": 4.9021009003858795,
         "total_units": 160
       }
     },
