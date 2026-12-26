@@ -330,7 +330,7 @@ void cam_init_sub_std0x21f810(CAMERA_WORK* cam_work, CAM_W_VIEW* cam_view) {
     state->min_dist_save = state->cfg_entry->min_distance;
     state->max_dist_save = state->cfg_entry->max_distance;
     
-    cam_view->subject_rotation = player->angle + 0x8000;
+    cam_view->subject_rotation = player->orient[1] + 0x8000;
     
     rot_angles[0] = 0;
     rot_angles[1] = cam_view->subject_rotation;
@@ -426,7 +426,7 @@ void cam_sub_std0x21f9b0(CAMERA_WORK* cam_work, CAM_W_VIEW* cam_view) {
             cam_view->subject_rotation = tmp_offset;
         } else if ((state->sw_new & SW_L1) || (player->unk_8C8 != 0) || (state->hit_wall != 0)) {
             state->hit_wall = 0;
-            state->target_rotation = player->angle + 0x8000;
+            state->target_rotation = player->orient[1] + 0x8000;
         } else {
             if (game_w0x3f33f0.cam_invert_y != 2) {
                 rot_change = 950;
@@ -685,7 +685,7 @@ void BBQcamera_set0x220450(PLAYER_WORK* player) {
 
     if (player->player_num == game_w0x3f33f0.my_player_number) {
         camera_work->views[CAM_VIEW_STD].state.hit_wall = 0;
-        camera_work->views[CAM_VIEW_STD].state.next_rot = player->angle + 0x2000;
+        camera_work->views[CAM_VIEW_STD].state.next_rot = player->orient[1] + 0x2000;
         camera_work->player_cam_height_level = 2;
     }
 }
@@ -1115,7 +1115,7 @@ void cam_sub_pchngr0x220f30(CAMERA_WORK* cam_work, CAM_W_VIEW* cam_view) {
                     flmatRotXYZ330x1724e0(
                         view_state->matrix,
                         DEG2RAD * player->unk_8EE,
-                        DEG2RAD * ((player->angle + 0x8000) & 0xFFFF),
+                        DEG2RAD * ((player->orient[1] + 0x8000) & 0xFFFF),
                         0.0f);
                     flvecCopy0x173300(view_state->matrix[3], player->pos);
                     cam_view->pitch = view_state->angle_pan;
@@ -1126,7 +1126,7 @@ void cam_sub_pchngr0x220f30(CAMERA_WORK* cam_work, CAM_W_VIEW* cam_view) {
                     flmatRotXYZ330x1724e0(
                         view_state->matrix,
                         0.0f,
-                        DEG2RAD * ((player->angle + 0x8000) & 0xFFFF),
+                        DEG2RAD * ((player->orient[1] + 0x8000) & 0xFFFF),
                         0.0f);
                     flvecCopy0x173300(view_state->matrix[3], player->pos);
                     break;
@@ -1142,8 +1142,8 @@ void cam_sub_pchngr0x220f30(CAMERA_WORK* cam_work, CAM_W_VIEW* cam_view) {
             flvecApplyMat330x172e00(tmp_vec2, &pch_pos0x339350[view_state->pachi_type][3], view_state->matrix);
             AddVector0x120820(cam_view->target_pos, tmp_vec3, tmp_vec2);
 
-            cam_view->subject_rotation = player->angle + 0x8000;
-            view_state->subject_rotation = player->angle + 0x8000;
+            cam_view->subject_rotation = player->orient[1] + 0x8000;
+            view_state->subject_rotation = player->orient[1] + 0x8000;
             cam_view->this_view_active = 1;
     }
 }
