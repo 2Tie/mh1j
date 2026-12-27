@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.6063479593629864,
-    "total_code": "4256612",
-    "matched_code": "68376",
-    "matched_code_percent": 1.6063479593629864,
+    "fuzzy_match_percent": 1.6151903825317366,
+    "total_code": "4256588",
+    "matched_code": "68752",
+    "matched_code_percent": 1.6151903825317366,
     "total_data": "1978782",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 16080,
-    "matched_functions": 343,
-    "matched_functions_percent": 2.133084577114428,
+    "matched_functions": 346,
+    "matched_functions_percent": 2.1517412935323383,
     "total_units": 172
   },
   "units": [
@@ -3321,23 +3321,23 @@
     {
       "name": "motion.c",
       "measures": {
-        "fuzzy_match_percent": 27.04980842911877,
-        "total_code": "5220",
-        "matched_code": "1412",
-        "matched_code_percent": 27.04980842911877,
+        "fuzzy_match_percent": 34.41108545034642,
+        "total_code": "5196",
+        "matched_code": "1788",
+        "matched_code_percent": 34.41108545034642,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 0,
         "total_functions": 18,
-        "matched_functions": 7,
-        "matched_functions_percent": 38.88888888888889,
+        "matched_functions": 10,
+        "matched_functions_percent": 55.55555555555556,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5220",
-          "fuzzy_match_percent": 27.04980842911877,
+          "size": "5196",
+          "fuzzy_match_percent": 34.41108545034642,
           "metadata": {}
         }
       ],
@@ -3421,8 +3421,8 @@
         },
         {
           "name": "frame_check0x1263f0",
-          "size": "208",
-          "fuzzy_match_percent": 0,
+          "size": "200",
+          "fuzzy_match_percent": 100,
           "address": 4272,
           "metadata": {}
         },
@@ -3435,8 +3435,8 @@
         },
         {
           "name": "frame_check20x126500",
-          "size": "80",
-          "fuzzy_match_percent": 0,
+          "size": "72",
+          "fuzzy_match_percent": 100,
           "address": 4544,
           "metadata": {}
         },
@@ -3449,8 +3449,8 @@
         },
         {
           "name": "frame_check30x126560",
-          "size": "112",
-          "fuzzy_match_percent": 0,
+          "size": "104",
+          "fuzzy_match_percent": 100,
           "address": 4640,
           "metadata": {}
         },
@@ -118962,16 +118962,16 @@
       "id": "main",
       "name": "main",
       "measures": {
-        "fuzzy_match_percent": 4.199607899016799,
-        "total_code": "1628152",
-        "matched_code": "68376",
-        "matched_code_percent": 4.199607899016799,
+        "fuzzy_match_percent": 4.222763812181843,
+        "total_code": "1628128",
+        "matched_code": "68752",
+        "matched_code_percent": 4.222763812181843,
         "total_data": "1014046",
         "matched_data": "0",
         "matched_data_percent": 0.0,
         "total_functions": 6997,
-        "matched_functions": 343,
-        "matched_functions_percent": 4.9021009003858795,
+        "matched_functions": 346,
+        "matched_functions_percent": 4.944976418465057,
         "total_units": 160
       }
     },

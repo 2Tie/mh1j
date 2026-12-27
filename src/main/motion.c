@@ -200,15 +200,61 @@ INCLUDE_ASM("asm/nonmatchings/main/motion", frame_init_b0x125cb0);
 
 INCLUDE_ASM("asm/nonmatchings/main/motion", frame_move0x125f10);
 
-INCLUDE_ASM("asm/nonmatchings/main/motion", frame_check0x1263f0);
+s32 frame_check0x1263f0(PLAYER_WORK* ply, s32 layer, f32 target_frame) {
+    f32 cur;
+    f32 end;
+    f32 next;
+    s32 looped;
+
+    looped = 0;
+    if (ply->anim_layers[0].blending != 0) {
+        return 0;
+    }
+    
+    cur = ply->anim_layers[layer].frame_now;
+    end = ply->anim_layers[layer].frame_end;
+    next = cur + ply->anim_layers[layer].frame_delta;
+    if (next > end) {
+        if (ply->anim_layers[layer].loops != 0) {
+            looped = 1;
+            next = ply->anim_layers[layer].frame_loop + (next - end);
+        } else {
+            next = end;
+        }
+    }
+    if (!looped) {
+        if ((target_frame >= cur) && (target_frame < next)) {
+            return 1;
+        }
+    } 
+    else if ((target_frame >= cur) && (next < end)){
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/motion", em_frame_check0x1264c0);
 
-INCLUDE_ASM("asm/nonmatchings/main/motion", frame_check20x126500);
+s32 frame_check20x126500(PLAYER_WORK* ply, s32 layer, f32 target_frame) {
+
+    if (ply->anim_layers[0].blending != 0) {
+        return 0;
+    }
+    if (target_frame <= ply->anim_layers[layer].frame_now) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/motion", em_frame_check20x126550);
 
-INCLUDE_ASM("asm/nonmatchings/main/motion", frame_check30x126560);
+s32 frame_check30x126560(PLAYER_WORK* ply, s32 layer, f32 target_frame, f32 target_2) {
+    if ((frame_check20x126500(ply, layer, target_frame) != 0) && 
+        (frame_check20x126500(ply, layer, target_2) == 0)) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main/motion", em_frame_check30x1265d0);
 

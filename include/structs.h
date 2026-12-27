@@ -368,9 +368,9 @@ typedef struct {
 	/* 0x2C */ s32 clay_count;
 	/* 0x30 */ s32* clay_ptr; //pointer to clay? 0x23 ints each?
 	/* 0x34 */ u8 unk_34[0x44 - 0x34];
-	/* 0x44 */ s32 unk_44; //pointer to something, with something at 0xd0?
+	/* 0x44 */ s32 unk_44; //pointer to first anim blend, with something at 0xd0?
 	/* 0x48 */ u8 unk_48[0x54 - 0x48];
-	/* 0x54 */ s32 unk_54; //pointer to something, with something at 0xd0. same type as 44?
+	/* 0x54 */ s32 unk_54; //pointer to second anim blend!
 	/* 0x58 */ u8 unk_58[0x80 - 0x58];
 } MODEL_WORK; // size: 0x80
 
@@ -409,7 +409,22 @@ typedef struct {
 	/* 0x08 */ f32 frame_loop;
 	/* 0x0C */ f32 frame_end;
 	/* 0x10 */ s32 loops;
-	/* 0x14 */ u8 unk_14[0x50 - 0x14];
+	/* 0x14 */ f32 blendframe_now;
+	/* 0x18 */ f32 blendframe_delta;
+	/* 0x1C */ f32 blendframe_loop;
+	/* 0x20 */ f32 blendframe_end;
+	/* 0x24 */ s32 blend_loops;
+    /* 0x28 */ s32 blending;
+    /* 0x2C */ s32 blend_length;
+	/* 0x30 */ f32 target_time;
+	/* 0x34 */ void** unk_34;
+	/* 0x38 */ f32 delta_x;
+	/* 0x3C */ f32 delta_y;
+	/* 0x40 */ f32 delta_z;
+	/* 0x44 */ f32 last_frame;
+	/* 0x48 */ s16 unk_48;
+	/* 0x4A */ u8 unk_4A[4];
+	/* 0x4E */ s16 unk_4E;
 } ANIM_LAYER; //size: 0x50
 
 typedef struct {
